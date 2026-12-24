@@ -345,4 +345,5 @@ footer{background:var(--ink); color:rgba(251,247,240,0.6); padding:44px 24px 28p
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important;}
   html{scroll-behavior:auto;}
+  html{scrollbar-gutter:stable;}
 }

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PQRBQ463"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find an Apartment — AbodeKing Homes & Properties</title>
+<meta name="description" content="Rooms, flats, houses, shops and offices for rent in Yola and Jimeta, Adamawa State.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain"></div>
+<header>
+      <div class="nav-wrap">
+        <a href="index.html" class="brand">
+          <img
+            src="/assets/logo.jpeg"
+            alt="AbodeKing Logo"
+            height="34"
+            width="34"
+            style="border-radius: 50%; object-fit: cover; margin-right: 10px"
+          />
+          <span>
+            <span class="brand-name">Abode<em>King</em></span>
+            <span class="brand-sub">Homes &amp; Properties</span>
+          </span>
+        </a>
+        <nav class="links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="rentals.html" class="current">Find an Apartment</a>
+          <a href="sales.html">For Sale</a>
+          <a href="hotels.html">Book a Hotel</a>
+          <a href="list-property.html">List a Property</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <button class="mobile-toggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+<section class="page-hero"><div class="page-hero-inner">
+  <div class="crumb"><a href="index.html">Home</a> / Find an Apartment</div>
+  <h1>Places to rent in Yola, <span class="script">in one place.</span></h1>
+  <p class="lead">Rooms, flats, houses, shops and offices in Yola and Jimeta. Listings marked Verified have been visited by our team.</p>
+</div></section>
+
+<div class="search-panel static"><div class="panel-card">
+  <div class="field"><label for="q">Search</label><input id="q" placeholder="Area or property type"></div>
+  <div class="field"><label for="cat">Category</label><select id="cat"><option value="">Any</option><option>Residential</option><option>Commercial</option></select></div>
+  <div class="field"><label for="type">Property Type</label><select id="type"><option value="">Any</option></select></div>
+  <div class="field"><label for="nb">Location</label><select id="nb"><option value="">Any</option></select></div>
+  <div class="field"><label>Rent (₦)</label><div class="price-row"><input id="min" type="number" min="0" placeholder="Min"><input id="max" type="number" min="0" placeholder="Max"></div></div>
+  <button class="search-btn" id="reset">Reset</button>
+</div></div>
+
+<div class="tag-row" id="chips"><span class="label">Quick filter:</span></div>
+
+<main class="results-wrap">
+  <div class="results-head"><h2>Available Rentals</h2>
+    <div style="display:flex;align-items:center;gap:14px"><span class="results-count" id="count">Loading...</span>
+    <select class="sort-select" id="sort"><option value="">Sort: Featured</option><option value="1">Price: Low to High</option><option value="-1">Price: High to Low</option></select></div></div>
+  <div class="grid" id="grid"></div>
+  <div class="pagination" id="pages"></div>
+</main>
+
+<footer>
+      <div class="foot-inner">
+        <div class="foot-brand">
+          <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
+            <path
+              d="M20 30 L50 8 L80 30"
+              fill="none"
+              stroke="#F0A93E"
+              stroke-width="9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M12 55 L50 26 L88 55 V88 H12 Z" fill="#FBF7F0" />
+          </svg>
+          AbodeKing Homes &amp; Properties
+        </div>
+        <div class="foot-links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="rentals.html">Find an Apartment</a>
+          <a href="sales.html">For Sale</a>
+          <a href="hotels.html">Book a Hotel</a>
+          <a href="list-property.html">List a Property</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>We are NOT a government agency. We do NOT collect tax.</span>
+        <span>
+          © 2026 AbodeKing Homes &amp; Properties · Proudly based in Yola,
+          Adamawa State.
+        </span>
+      </div>
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+document.querySelector(".mobile-toggle").onclick = () => document.querySelector("nav.links").classList.toggle("open");
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const CYCLE = { Yearly: "/ year", Monthly: "/ month" };
+let all = [], list = [], current = 1;
+
+function card(r) {
+  const price = r.price == null ? "Price on request"
+    : `₦${Number(r.price).toLocaleString("en-NG")} <small>${esc(CYCLE[r.payment_cycle] || r.payment_cycle || "")}</small>`;
+  const meta = [r.bedrooms && `🛏 ${r.bedrooms} bed`, r.bathrooms && `🛁 ${r.bathrooms} bath`].filter(Boolean);
+  return `<a class="card" href="rental_details.html?id=${encodeURIComponent(r.property_id)}">
+    <div class="card-media" style="background:var(--navy-2)">
+      ${r.photo_exterior ? `<img src="${esc(r.photo_exterior)}" alt="${esc(r.name)}" loading="lazy">` : ""}
+      <span class="badge-purpose">${esc(r.property_type)}</span>
+      <span class="${r.verified ? "badge-verified" : "badge-pending"}">${r.verified ? "✓ Verified" : "Pending Verification"}</span>
+    </div>
+    <div class="card-body">
+      <div class="card-price">${price}</div>
+      <div class="card-title">${esc(r.name)}</div>
+      <div class="card-loc">📍 ${esc(r.neighborhood || r.address || "Yola")}</div>
+      ${meta.length ? `<div class="card-meta">${meta.map((m) => `<span>${m}</span>`).join("")}</div>` : ""}
+      <span class="card-cta">View Details →</span>
+    </div></a>`;
+}
+
+function render() {
+  const total = Math.ceil(list.length / 24);
+  $("count").textContent = `${list.length} found`;
+  $("grid").innerHTML = list.slice((current - 1) * 24, current * 24).map(card).join("") ||
+    `<div class="empty-state"><b>No matches</b>Try a wider price range or clear a filter.</div>`;
+  const near = [...Array(total)].map((_, i) => i + 1).filter((n) => n === 1 || n === total || Math.abs(n - current) < 2);
+  const btn = (n, t, off) => `<button class="page-btn${n === current && t === n ? " active" : ""}" data-p="${n}"${off ? " disabled" : ""}>${t}</button>`;
+  $("pages").innerHTML = total < 2 ? "" : btn(current - 1, "‹", current === 1) +
+    near.map((n, i) => (i && n - near[i - 1] > 1 ? `<span class="page-gap">…</span>` : "") + btn(n, n)).join("") +
+    btn(current + 1, "›", current === total);
+}
+
+function chips() {
+  $("chips").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.v === $("type").value));
+}
+
+function apply() {
+  const q = $("q").value.trim().toLowerCase(), type = $("type").value, nb = $("nb").value, cat = $("cat").value;
+  const min = Number($("min").value) || 0, max = Number($("max").value) || Infinity;
+  const dir = Number($("sort").value);
+  list = all.filter((r) =>
+    (!q || [r.name, r.neighborhood, r.address, r.landmark].join(" ").toLowerCase().includes(q)) &&
+    (!cat || r.property_category === cat) && (!type || r.property_type === type) && (!nb || r.neighborhood === nb) &&
+    ((!min && max === Infinity) || (r.price != null && r.price >= min && r.price <= max)));
+  list.sort((a, b) => dir
+    ? (a.price == null) - (b.price == null) || (a.price - b.price) * dir
+    : !!b.photo_exterior - !!a.photo_exterior || String(b.source_date || "").localeCompare(String(a.source_date || "")));
+  current = 1;
+  chips();
+  render();
+}
+
+const FIELDS = ["q", "cat", "type", "nb", "min", "max", "sort"];
+FIELDS.forEach((id) => ($(id).oninput = apply));
+$("reset").onclick = () => { FIELDS.forEach((id) => ($(id).value = "")); apply(); };
+$("pages").onclick = (e) => {
+  const b = e.target.closest("[data-p]");
+  if (!b) return;
+  current = Number(b.dataset.p);
+  render();
+  $("chips").scrollIntoView();
+};
+$("chips").onclick = (e) => {
+  if (!e.target.dataset.hasOwnProperty("v")) return;
+  $("type").value = e.target.dataset.v;
+  apply();
+};
+function addChips(values) {
+  ["", ...values].forEach((v) => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.dataset.v = v;
+    b.textContent = v || "All";
+    $("chips").append(b);
+  });
+}
+
+(async () => {
+  try {
+    const db = window.supabase.createClient("https://bzwctfcavxhsxvxhpyie.supabase.co", "sb_publishable_eJHODFHVtOJ-ApJC_P26SA_U70AoPsd");
+    // Supabase returns at most 1000 rows per request, so read in pages
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await db.from("rentals").select("*").order("id").range(from, from + 999);
+      if (error) throw error;
+      all.push(...data);
+      if (data.length < 1000) break;
+    }
+    [["type", "property_type"], ["nb", "neighborhood"]].forEach(([id, col]) =>
+      [...new Set(all.map((r) => r[col]).filter(Boolean))].sort().forEach((v) => $(id).add(new Option(v, v))));
+    const n = (t) => all.filter((r) => r.property_type === t).length;
+    addChips([...new Set(all.map((r) => r.property_type))].sort((a, b) => n(b) - n(a)).slice(0, 4));
+    apply();
+  } catch (e) {
+    console.error(e);
+    $("count").textContent = "Unable to load";
+    $("grid").innerHTML = `<div class="empty-state"><b>Rentals unavailable</b>Please refresh the page.</div>`;
+  }
+})();
+</script>
+</body>
+</html>

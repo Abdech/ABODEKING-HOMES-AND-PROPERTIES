@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-PQRBQ463"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel — AbodeKing Homes & Properties</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .kv { margin-top: 28px; max-width: 640px; }
+      .kv h4, .facs h4, .rooms h4 { font-family: var(--serif); font-size: 17px; color: var(--navy); margin-bottom: 10px; }
+      .kv-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+      .kv-row span:first-child { color: var(--navy); opacity: .6; }
+      .kv-row span:last-child { color: var(--ink); font-weight: 600; text-align: right; }
+      .facs { margin-top: 28px; }
+      .fac { display: inline-block; background: #fff; border: 1px solid var(--line); border-radius: 100px; padding: 6px 14px; font-size: 13px; color: var(--navy); margin: 0 8px 8px 0; }
+      .rooms { margin-top: 28px; overflow-x: auto; }
+      .rooms table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+      .rooms th, .rooms td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+      .rooms th { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--navy); opacity: .6; }
+      .photo-row { display: flex; gap: 12px; margin-top: 12px; }
+      .photo-row img { flex: 1 1 0; min-width: 0; height: 120px; object-fit: cover; border-radius: 12px; }
+      .ver-note { margin-top: 28px; max-width: 640px; font-size: 13.5px; line-height: 1.6; color: var(--navy); opacity: .75; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="grain"></div>
+
+    <header>
+      <div class="nav-wrap">
+        <a href="index.html" class="brand">
+          <img
+            src="/assets/logo.jpeg"
+            alt="AbodeKing Logo"
+            height="34"
+            width="34"
+            style="border-radius: 50%; object-fit: cover; margin-right: 10px"
+          />
+          <span>
+            <span class="brand-name">Abode<em>King</em></span>
+            <span class="brand-sub">Homes &amp; Properties</span>
+          </span>
+        </a>
+        <nav class="links">
+          <a href="index.html">Home</a>
+          <a href="rentals.html">Find an Apartment</a>
+          <a href="sales.html">For Sale</a>
+          <a href="hotels.html" class="current">Book a Hotel</a>
+          <a href="list-property.html">List a Property</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div style="display: flex; align-items: center; gap: 10px">
+          
+          <button class="mobile-toggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="breadcrumb-bar">
+      <a href="hotels.html">← Back to hotels</a>
+    </div>
+
+    <main class="detail-wrap" id="detail">
+      <div class="not-found"><p>Loading...</p></div>
+    </main>
+
+    <footer>
+      <div class="foot-inner">
+        <div class="foot-brand">
+          <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
+            <path
+              d="M20 30 L50 8 L80 30"
+              fill="none"
+              stroke="#F0A93E"
+              stroke-width="9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M12 55 L50 26 L88 55 V88 H12 Z" fill="#FBF7F0" />
+          </svg>
+          AbodeKing Homes &amp; Properties
+        </div>
+        <div class="foot-links">
+          <a href="index.html">Home</a>
+          <a href="hotels.html">Book a Hotel</a>
+          <a href="list-property.html">List a Property</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>We are NOT a government agency. We do NOT collect tax.</span>
+        <span>
+          © 2026 AbodeKing Homes &amp; Properties · Proudly based in Yola,
+          Adamawa State.
+        </span>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      document
+        .querySelector(".mobile-toggle")
+        .addEventListener("click", () =>
+          document.querySelector("nav.links").classList.toggle("open"),
+        );
+
+      // AbodeKing contact (hotel and owner details are never shown publicly)
+      const AK_EMAIL = "info@abodeking.com";
+      const AK_PHONE = "09075160747";
+      const AK_WA = "2349075160747";
+
+      const ILLUS_HOTEL = `<svg class="illus-bg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><rect width="400" height="220" fill="#7A3B10"/><rect x="120" y="20" width="170" height="200" fill="#B8611F"/><g fill="#FBF7F0" opacity="0.9"><rect x="140" y="40" width="18" height="18"/><rect x="175" y="40" width="18" height="18"/><rect x="210" y="40" width="18" height="18"/><rect x="245" y="40" width="18" height="18"/><rect x="140" y="75" width="18" height="18"/><rect x="175" y="75" width="18" height="18"/><rect x="210" y="75" width="18" height="18"/><rect x="245" y="75" width="18" height="18"/><rect x="140" y="110" width="18" height="18"/><rect x="175" y="110" width="18" height="18"/><rect x="210" y="110" width="18" height="18"/><rect x="245" y="110" width="18" height="18"/></g><rect x="180" y="160" width="50" height="60" fill="#0B1F35"/><rect x="60" y="150" width="10" height="70" fill="#1F3D2B"/><circle cx="65" cy="140" r="16" fill="#1F3D2B"/><rect x="330" y="150" width="10" height="70" fill="#1F3D2B"/><circle cx="335" cy="140" r="16" fill="#1F3D2B"/></svg>`;
+
+      const esc = (v) =>
+        String(v ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      const has = (v) => v !== null && v !== undefined && String(v).trim() !== "";
+      const naira = (n) => `₦${Number(n).toLocaleString("en-NG")}`;
+      const hrs = (v) => (/^\d+$/.test(String(v).trim()) ? `${v} hrs/day` : v);
+      const photo = (u) => (has(u) && /^https?:\/\//.test(u) ? u : "");
+      const list = (v) =>
+        Array.isArray(v)
+          ? v
+          : has(v)
+            ? String(v).split(",").map((x) => x.trim())
+            : [];
+
+      function kvRow(label, value) {
+        return has(value)
+          ? `<div class="kv-row"><span>${label}</span><span>${esc(value)}</span></div>`
+          : "";
+      }
+
+      function cardHTML(s) {
+        const badge = s.verified
+          ? `<span class="badge-verified">✓ Verified</span>`
+          : `<span class="badge-pending">Pending Verification</span>`;
+        const typeLabel =
+          s.stay_type === "Short-let Apartment" ? "Short-let" : s.stay_type;
+        const price = has(s.price_from)
+          ? `From ${naira(s.price_from)} <small>/ night</small>`
+          : "Price on request";
+        const img = photo(s.photo_exterior);
+        return `
+          <a class="card" href="hotel_details.html?id=${encodeURIComponent(s.property_id)}">
+            <div class="card-media">
+              ${img ? `<img src="${esc(img)}" alt="${esc(s.name)}" loading="lazy">` : ILLUS_HOTEL}
+              <span class="badge-purpose">${esc(typeLabel)}</span>${badge}
+            </div>
+            <div class="card-body">
+              <div class="card-price">${price}</div>
+              <div class="card-title">${esc(s.name)}</div>
+              <div class="card-loc">📍 ${esc(s.neighborhood || s.address || "Yola")}</div>
+              <span class="card-cta">View Details →</span>
+            </div>
+          </a>`;
+      }
+
+      function detailHTML(s) {
+        const typeLabel =
+          s.stay_type === "Short-let Apartment" ? "Short-let" : s.stay_type;
+        const badge = s.verified
+          ? `<span class="badge-verified">✓ Verified</span>`
+          : `<span class="badge-pending">Pending Verification</span>`;
+        const main = photo(s.photo_exterior);
+        const extras = [photo(s.photo_interior), photo(s.photo_extra)].filter(Boolean);
+        const place = [s.neighborhood, s.address]
+          .filter((v, i, a) => has(v) && a.indexOf(v) === i)
+          .join(" — ");
+
+        // Key facts
+        const facts = [
+          has(s.rooms_total) ? [s.rooms_total, "Rooms"] : null,
+          has(s.year_built) ? [s.year_built, "Year built"] : null,
+          has(s.number_of_floors) ? [s.number_of_floors, "Floors"] : null,
+          has(s.overall_condition) ? [s.overall_condition, "Condition"] : null,
+        ].filter(Boolean);
+        const factsHTML = facts.length
+          ? `<div class="spec-grid">${facts
+              .map(
+                ([v, l]) =>
+                  `<div class="spec-item"><div class="val">${esc(v)}</div><div class="lbl">${l}</div></div>`,
+              )
+              .join("")}</div>`
+          : "";
+
+        // About
+        const aboutHTML = has(s.summary)
+          ? `<div class="detail-desc"><h4>About this place</h4><p>${esc(s.summary)}</p></div>`
+          : "";
+
+        // Facilities (amenities + special features, no repeats)
+        const facs = [...list(s.amenities), ...list(s.special_features)].filter(
+          (v, i, a) => v && a.findIndex((x) => x.toLowerCase() === v.toLowerCase()) === i,
+        );
+        const facsHTML = facs.length
+          ? `<div class="facs"><h4>Facilities</h4>${facs.map((f) => `<span class="fac">${esc(f)}</span>`).join("")}</div>`
+          : "";
+
+        // Room types (only when the hotel has them)
+        const rt = Array.isArray(s.room_types) ? s.room_types : [];
+        const roomsHTML = rt.length
+          ? `<div class="rooms"><h4>Room types</h4><table>
+              <tr><th>Room</th><th>Rooms</th><th>Sleeps</th><th>Per night</th></tr>
+              ${rt
+                .map(
+                  (r) => `<tr><td>${esc(r.room_type)}${has(r.bed_type) ? ` · ${esc(r.bed_type)}` : ""}</td><td>${esc(r.rooms_count ?? "")}</td><td>${esc(r.sleeps ?? "")}</td><td>${has(r.price_per_night) ? naira(r.price_per_night) : "On request"}</td></tr>`,
+                )
+                .join("")}
+            </table></div>`
+          : "";
+
+        // Utilities and security
+        const power = [s.power_source, has(s.power_hours) ? hrs(s.power_hours) : ""]
+          .filter(has)
+          .join(" · ");
+        const water = [s.water_source, has(s.water_hours) ? hrs(s.water_hours) : ""]
+          .filter(has)
+          .join(" · ");
+        const parking = [
+          s.parking_type,
+          has(s.parking_capacity) && String(s.parking_capacity) !== "0"
+            ? `${s.parking_capacity} spaces`
+            : "",
+        ]
+          .filter(has)
+          .join(" · ");
+        const utilRows =
+          kvRow("Power", power) +
+          kvRow("Water", water) +
+          kvRow("Security", s.security_type) +
+          kvRow("Parking", parking) +
+          kvRow("Nearest main road", s.nearest_major_road) +
+          kvRow("Landmark", s.landmark);
+        const utilHTML = utilRows
+          ? `<div class="kv"><h4>Utilities, security and location</h4>${utilRows}</div>`
+          : "";
+
+        // Verification note
+        let when = "";
+        if (s.verified && has(s.last_visit)) {
+          const d = new Date(s.last_visit);
+          when = isNaN(d)
+            ? s.last_visit
+            : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+        }
+        const note = s.verified
+          ? `Visited and verified by our team${when ? ` on ${esc(when)}` : ""}.`
+          : `Our team has not visited this place yet, so these details are not confirmed.`;
+
+        // Enquiry
+        const subject = encodeURIComponent(`Enquiry: ${s.name} (${s.property_id})`);
+        const msg = encodeURIComponent(
+          `Hello AbodeKing, I'm interested in ${s.name} (${s.property_id}).`,
+        );
+        const price = has(s.price_from) ? naira(s.price_from) : "Price on request";
+
+        return `
+          <div class="detail-grid">
+            <div>
+              <div class="detail-media">
+                ${main ? `<img src="${esc(main)}" alt="${esc(s.name)}">` : ILLUS_HOTEL}
+                <span class="badge-purpose">${esc(typeLabel)}</span>${badge}
+              </div>
+              ${extras.length ? `<div class="photo-row">${extras.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>` : ""}
+              <h1 class="detail-title">${esc(s.name)}</h1>
+              ${place ? `<div class="detail-loc">📍 ${esc(place)}</div>` : ""}
+              ${factsHTML}
+              ${aboutHTML}
+              ${roomsHTML}
+              ${facsHTML}
+              ${utilHTML}
+              <div class="ver-note">${note}<br>Listing ID: ${esc(s.property_id)}</div>
+            </div>
+            <aside class="enquire-card">
+              <div class="price-big">${has(s.price_from) ? `From ${price}` : price}<small>${has(s.price_from) ? "per night" : "Ask us for current rates"}</small></div>
+              <a class="cta-btn" href="mailto:${AK_EMAIL}?subject=${subject}">Enquire by Email</a>
+              <a class="cta-btn wa" href="https://wa.me/${AK_WA}?text=${msg}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+              <a class="cta-btn" href="tel:${AK_PHONE}">Call ${AK_PHONE.replace(/^(\d{4})(\d{3})(\d{4})$/, "$1 $2 $3")}</a>
+              <p class="enquire-note">Enquiries come to AbodeKing and we connect you with the place. We never share anyone's contact details without their permission.</p>
+            </aside>
+          </div>`;
+      }
+
+      (async function () {
+        const root = document.getElementById("detail");
+        const pid = new URLSearchParams(location.search).get("id");
+
+        const notFound = (title, text) => {
+          root.innerHTML = `<div class="not-found"><h1>${title}</h1><p>${text}</p><a class="cta-btn" href="hotels.html">Browse hotels</a></div>`;
+        };
+
+        if (!pid) return notFound("No hotel selected", "Pick one from the hotels page.");
+
+        try {
+          const db = window.supabase.createClient(
+            "https://bzwctfcavxhsxvxhpyie.supabase.co",
+            "sb_publishable_eJHODFHVtOJ-ApJC_P26SA_U70AoPsd",
+          );
+
+          const { data, error } = await db
+            .from("stays")
+            .select("*")
+            .eq("property_id", pid)
+            .maybeSingle();
+
+          if (error) throw error;
+          if (!data) return notFound("Place not found", "This listing may have been removed.");
+
+          document.title = `${data.name} — AbodeKing Homes & Properties`;
+          let html = detailHTML(data);
+
+          // Similar: same neighborhood first, then same type, up to 3
+          let similar = [];
+          if (has(data.neighborhood)) {
+            const r = await db
+              .from("stays")
+              .select("*")
+              .eq("neighborhood", data.neighborhood)
+              .neq("property_id", pid)
+              .limit(3);
+            similar = r.data || [];
+          }
+          if (similar.length < 3) {
+            const r = await db
+              .from("stays")
+              .select("*")
+              .eq("stay_type", data.stay_type)
+              .neq("property_id", pid)
+              .limit(6);
+            const have = new Set(similar.map((x) => x.property_id));
+            similar = similar.concat((r.data || []).filter((x) => !have.has(x.property_id)));
+          }
+          similar = similar.slice(0, 3);
+
+          if (similar.length) {
+            html += `<h3 class="similar-head">Nearby places</h3><div class="grid">${similar.map(cardHTML).join("")}</div>`;
+          }
+          root.innerHTML = html;
+        } catch (err) {
+          console.error("Could not load stay:", err);
+          notFound("Unable to load", "Please refresh the page. If the problem continues, contact us.");
+        }
+      })();
+    </script>
+  </body>
+</html>

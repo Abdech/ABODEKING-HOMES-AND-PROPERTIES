@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-PQRBQ463"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Hotel — AbodeKing Homes & Properties</title>
+    <meta
+      name="description"
+      content="Hotels, guest houses and short-let apartments in Yola and Jimeta, Adamawa State."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+
+    <header>
+      <div class="nav-wrap">
+        <a href="index.html" class="brand">
+          <img
+            src="/assets/logo.jpeg"
+            alt="AbodeKing Logo"
+            height="34"
+            width="34"
+            style="border-radius: 50%; object-fit: cover; margin-right: 10px"
+          />
+          <span>
+            <span class="brand-name">Abode<em>King</em></span>
+            <span class="brand-sub">Homes &amp; Properties</span>
+          </span>
+        </a>
+        <nav class="links">
+          <a href="index.html">Home</a>
+          <a href="rentals.html">Find an Apartment</a>
+          <a href="sales.html">For Sale</a>
+          <a href="hotels.html" class="current">Book a Hotel</a>
+          <a href="list-property.html">List a Property</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div style="display: flex; align-items: center; gap: 10px">
+          
+          <button class="mobile-toggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div class="crumb"><a href="index.html">Home</a> / Book a Hotel</div>
+        <h1>
+          Places to stay in Yola, <span class="script">in one place.</span>
+        </h1>
+        <p class="lead">
+          Hotels, guest houses and short-let apartments in Yola and Jimeta.
+          Listings marked Verified have been visited by our team.
+        </p>
+      </div>
+    </section>
+
+    <div class="search-panel static">
+      <div class="panel-card">
+        <div class="field">
+          <label for="f-search">Search</label>
+          <input id="f-search" type="text" placeholder="Try a hotel name or area…" />
+        </div>
+        <div class="field">
+          <label for="f-type">Stay type</label>
+          <select id="f-type">
+            <option value="">Any</option>
+            <option value="Hotel">Hotel</option>
+            <option value="Guest House">Guest House</option>
+            <option value="Short-let Apartment">Short-let Apartment</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-nb">Neighborhood</label>
+          <select id="f-nb"><option value="">Any</option></select>
+        </div>
+        <div class="field">
+          <label>Price per night (₦)</label>
+          <div class="price-row">
+            <input id="f-min" type="number" placeholder="Min" min="0" />
+            <input id="f-max" type="number" placeholder="Max" min="0" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-sort">Sort</label>
+          <select id="f-sort">
+            <option value="default">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+        <button class="search-btn" id="f-reset">Reset</button>
+      </div>
+    </div>
+
+    <main class="results-wrap tight-top">
+      <div class="results-head">
+        <h2>Hotels &amp; Stays</h2>
+        <span class="results-count" id="results-count">Loading...</span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div id="more-wrap" style="text-align:center; margin-top:28px"></div>
+    </main>
+
+    <footer>
+      <div class="foot-inner">
+        <div class="foot-brand">
+          <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
+            <path
+              d="M20 30 L50 8 L80 30"
+              fill="none"
+              stroke="#F0A93E"
+              stroke-width="9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M12 55 L50 26 L88 55 V88 H12 Z" fill="#FBF7F0" />
+          </svg>
+          AbodeKing Homes &amp; Properties
+        </div>
+        <div class="foot-links">
+          <a href="index.html">Home</a>
+          <a href="hotels.html">Book a Hotel</a>
+          <a href="list-property.html">List a Property</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>We are NOT a government agency. We do NOT collect tax.</span>
+        <span>
+          © 2026 AbodeKing Homes &amp; Properties · Proudly based in Yola,
+          Adamawa State.
+        </span>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // Mobile menu (same behaviour as common.js)
+      document
+        .querySelector(".mobile-toggle")
+        .addEventListener("click", () =>
+          document.querySelector("nav.links").classList.toggle("open"),
+        );
+
+      const ILLUS_HOTEL = `<svg class="illus-bg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><rect width="400" height="220" fill="#7A3B10"/><rect x="120" y="20" width="170" height="200" fill="#B8611F"/><g fill="#FBF7F0" opacity="0.9"><rect x="140" y="40" width="18" height="18"/><rect x="175" y="40" width="18" height="18"/><rect x="210" y="40" width="18" height="18"/><rect x="245" y="40" width="18" height="18"/><rect x="140" y="75" width="18" height="18"/><rect x="175" y="75" width="18" height="18"/><rect x="210" y="75" width="18" height="18"/><rect x="245" y="75" width="18" height="18"/><rect x="140" y="110" width="18" height="18"/><rect x="175" y="110" width="18" height="18"/><rect x="210" y="110" width="18" height="18"/><rect x="245" y="110" width="18" height="18"/></g><rect x="180" y="160" width="50" height="60" fill="#0B1F35"/><rect x="60" y="150" width="10" height="70" fill="#1F3D2B"/><circle cx="65" cy="140" r="16" fill="#1F3D2B"/><rect x="330" y="150" width="10" height="70" fill="#1F3D2B"/><circle cx="335" cy="140" r="16" fill="#1F3D2B"/></svg>`;
+
+      // Escape text coming from the database before putting it in HTML
+      function esc(v) {
+        return String(v ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+
+      function stayCardHTML(s) {
+        const badge = s.verified
+          ? `<span class="badge-verified">✓ Verified</span>`
+          : `<span class="badge-pending">Pending Verification</span>`;
+
+        const typeLabel =
+          s.stay_type === "Short-let Apartment" ? "Short-let" : s.stay_type;
+
+        const price =
+          s.price_from == null
+            ? "Price on request"
+            : `From ₦${Number(s.price_from).toLocaleString("en-NG")} <small>/ night</small>`;
+
+        const place = s.neighborhood || s.address || "Yola";
+
+        const media = s.photo_exterior
+          ? `<img src="${esc(s.photo_exterior)}" alt="${esc(s.name)}" loading="lazy">`
+          : ILLUS_HOTEL;
+
+        const meta = s.rooms_total
+          ? `<div class="card-meta"><span>🛏 ${esc(s.rooms_total)} rooms</span></div>`
+          : "";
+
+        return `
+          <a class="card" href="hotel_details.html?id=${encodeURIComponent(s.property_id)}">
+            <div class="card-media">
+              ${media}
+              <span class="badge-purpose">${esc(typeLabel)}</span>
+              ${badge}
+            </div>
+            <div class="card-body">
+              <div class="card-price">${price}</div>
+              <div class="card-title">${esc(s.name)}</div>
+              <div class="card-loc">📍 ${esc(place)}</div>
+              ${meta}
+              <span class="card-cta">View Details →</span>
+            </div>
+          </a>`;
+      }
+
+      (async function () {
+        const grid = document.getElementById("grid");
+        const count = document.getElementById("results-count");
+        const moreWrap = document.getElementById("more-wrap");
+        const els = {
+          search: document.getElementById("f-search"),
+          type: document.getElementById("f-type"),
+          nb: document.getElementById("f-nb"),
+          min: document.getElementById("f-min"),
+          max: document.getElementById("f-max"),
+          sort: document.getElementById("f-sort"),
+          reset: document.getElementById("f-reset"),
+        };
+        const PAGE = 24;
+        let all = [];
+        let filtered = [];
+        let shown = PAGE;
+
+        const hasPhoto = (s) => Boolean(s.photo_exterior);
+        const hasPrice = (s) => s.price_from != null;
+
+        function applyFilters() {
+          const q = els.search.value.trim().toLowerCase();
+          const type = els.type.value;
+          const nb = els.nb.value;
+          const min = parseFloat(els.min.value) || 0;
+          const max = parseFloat(els.max.value) || Infinity;
+          const priceFiltered = min > 0 || max < Infinity;
+
+          let list = all.filter((s) => {
+            const text = [s.name, s.neighborhood, s.address, s.landmark]
+              .join(" ")
+              .toLowerCase();
+            if (q && !text.includes(q)) return false;
+            if (type && s.stay_type !== type) return false;
+            if (nb && s.neighborhood !== nb) return false;
+            // A price filter only keeps stays that have a price
+            if (priceFiltered) {
+              if (!hasPrice(s)) return false;
+              const p = Number(s.price_from);
+              if (p < min || p > max) return false;
+            }
+            return true;
+          });
+
+          const byPrice = (dir) => (a, b) => {
+            if (hasPrice(a) !== hasPrice(b)) return hasPrice(a) ? -1 : 1;
+            return (Number(a.price_from) - Number(b.price_from)) * dir;
+          };
+
+          if (els.sort.value === "price-asc") list.sort(byPrice(1));
+          else if (els.sort.value === "price-desc") list.sort(byPrice(-1));
+          else
+            // Featured: photo first, then priced before "on request"
+            list.sort(
+              (a, b) =>
+                Number(hasPhoto(b)) - Number(hasPhoto(a)) ||
+                Number(hasPrice(b)) - Number(hasPrice(a)),
+            );
+
+          filtered = list;
+          shown = PAGE;
+          render();
+        }
+
+        function render() {
+          const total = filtered.length;
+
+          if (total === 0) {
+            count.textContent = "0 places found";
+            grid.innerHTML = `<div class="empty-state"><b>No matches yet</b>Try a wider price range or clear a filter.</div>`;
+            moreWrap.innerHTML = "";
+            return;
+          }
+
+          count.textContent = `${total} place${total === 1 ? "" : "s"} found`;
+          grid.innerHTML = filtered.slice(0, shown).map(stayCardHTML).join("");
+
+          moreWrap.innerHTML =
+            total > shown
+              ? `<button class="search-btn" id="more-btn">Show more (${total - shown} left)</button>`
+              : "";
+        }
+
+        moreWrap.addEventListener("click", (e) => {
+          if (!e.target.closest("#more-btn")) return;
+          shown += PAGE;
+          render();
+        });
+
+        [els.search, els.type, els.nb, els.min, els.max, els.sort].forEach(
+          (el) => {
+            el.addEventListener("input", applyFilters);
+            el.addEventListener("change", applyFilters);
+          },
+        );
+
+        els.reset.addEventListener("click", () => {
+          els.search.value = "";
+          els.type.value = "";
+          els.nb.value = "";
+          els.min.value = "";
+          els.max.value = "";
+          els.sort.value = "default";
+          applyFilters();
+        });
+
+        try {
+          const db = window.supabase.createClient(
+            "https://bzwctfcavxhsxvxhpyie.supabase.co",
+            "sb_publishable_eJHODFHVtOJ-ApJC_P26SA_U70AoPsd",
+          );
+
+          const { data, error } = await db
+            .from("stays")
+            .select("*")
+            .order("property_id", { ascending: true });
+
+          if (error) throw error;
+          all = data || [];
+
+          // Neighborhood options come from the data, with a count each
+          const counts = {};
+          all.forEach((s) => {
+            if (s.neighborhood)
+              counts[s.neighborhood] = (counts[s.neighborhood] || 0) + 1;
+          });
+          Object.keys(counts)
+            .sort()
+            .forEach((n) => {
+              const opt = document.createElement("option");
+              opt.value = n;
+              opt.textContent = n;
+              els.nb.appendChild(opt);
+            });
+
+          applyFilters();
+        } catch (err) {
+          console.error("Could not load stays:", err);
+          count.textContent = "Unable to load";
+          grid.innerHTML = `<div class="empty-state"><b>Hotels unavailable</b>Please refresh the page. If the problem continues, contact us.</div>`;
+        }
+      })();
+    </script>
+  </body>
+</html>

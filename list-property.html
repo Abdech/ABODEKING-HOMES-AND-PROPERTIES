@@ -17,9 +17,136 @@
     <title>List a Property — AbodeKing Homes & Properties</title>
     <meta
       name="description"
-      content="List your property, hotel or guest house free on AbodeKing — Yola's trusted, verified property directory."
+      content="List your hotel, guest house, short-let or rental free on AbodeKing. Our team visits and verifies every place before it goes live."
     />
     <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* ---- List-a-property page only ---- */
+      .is-hidden { display: none !important; }
+      fieldset.cond { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+      .kind-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .kind-card, .type-card {
+        position: relative;
+        display: block;
+        border: 1.5px solid rgba(0, 0, 0, 0.12);
+        border-radius: 14px;
+        padding: 16px;
+        cursor: pointer;
+        background: #fff;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      .kind-card input, .type-card input, .chip input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .kind-card:hover, .type-card:hover { border-color: rgba(0, 0, 0, 0.3); }
+      .kind-card.is-on, .type-card.is-on {
+        border-color: var(--orange, #e8862a);
+        box-shadow: 0 0 0 3px rgba(232, 134, 42, 0.15);
+      }
+      .kind-card:focus-within, .type-card:focus-within, .chip:focus-within {
+        outline: 2px solid var(--orange, #e8862a);
+        outline-offset: 2px;
+      }
+      .k-ico { font-size: 26px; line-height: 1; display: block; margin-bottom: 8px; }
+      .k-title { font-weight: 700; display: block; }
+      .k-sub { font-size: 13px; opacity: 0.7; display: block; margin-top: 4px; }
+      .soon-tag {
+        position: absolute; top: 10px; right: 10px;
+        font-size: 11px; font-weight: 600;
+        padding: 2px 8px; border-radius: 999px;
+        background: rgba(0, 0, 0, 0.07);
+      }
+      .type-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 12px;
+      }
+
+      .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        position: relative;
+        display: inline-flex; align-items: center;
+        padding: 8px 14px;
+        border: 1.5px solid rgba(0, 0, 0, 0.15);
+        border-radius: 999px;
+        cursor: pointer; font-size: 14px;
+        background: #fff;
+        user-select: none;
+      }
+      .chip.is-on {
+        background: var(--orange, #e8862a);
+        border-color: var(--orange, #e8862a);
+        color: #fff;
+      }
+
+      .soon-panel, .form-alert, .draft-note, .success-panel {
+        border-radius: 14px; padding: 18px 20px; margin-top: 16px;
+      }
+      .soon-panel { background: rgba(232, 134, 42, 0.08); border: 1px solid rgba(232, 134, 42, 0.35); }
+      .soon-panel .soon-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+      .btn-ghost {
+        display: inline-block; padding: 10px 16px; border-radius: 999px;
+        border: 1.5px solid currentColor; text-decoration: none; font-weight: 600; font-size: 14px;
+        color: inherit; background: transparent; cursor: pointer;
+      }
+      .form-alert { background: #fdecea; border: 1px solid #f5b5ad; color: #7a1c12; }
+      .draft-note {
+        background: rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.1);
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+        margin: 0 0 18px;
+      }
+      .linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; font-weight: 600; }
+
+      .field-hint { display: block; font-size: 12.5px; opacity: 0.7; margin-top: 4px; }
+      .field-hint.warn { opacity: 1; color: #a3460b; }
+
+      .room-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 0 8px; }
+      .room-head h5 { margin: 0; font-size: 15px; }
+      .room-row {
+        display: grid;
+        grid-template-columns: 2fr 0.8fr 0.8fr 1.2fr 1.3fr auto;
+        gap: 8px; align-items: end;
+        padding: 12px; margin-bottom: 8px;
+        border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 12px;
+        background: rgba(0, 0, 0, 0.015);
+      }
+      .room-row label { display: block; font-size: 12px; opacity: 0.75; margin-bottom: 4px; }
+      .room-row input, .room-row select { width: 100%; }
+      .room-del {
+        border: 0; background: none; cursor: pointer; font-size: 20px; line-height: 1;
+        padding: 8px; opacity: 0.55;
+      }
+      .room-del:hover { opacity: 1; }
+      .room-summary { font-size: 13.5px; margin-top: 6px; }
+      @media (max-width: 680px) {
+        .room-row { grid-template-columns: 1fr 1fr; }
+        .room-row .rc-type { grid-column: 1 / -1; }
+        .room-row .rc-del { grid-column: 1 / -1; text-align: right; }
+      }
+
+      .upload-status { display: block; font-size: 12.5px; margin-top: 6px; min-height: 1em; }
+      .upload-status.err { color: #a3260b; }
+      .upload-remove { margin-top: 6px; font-size: 13px; }
+      .upload-field input[type="file"] { display: none; }
+      label.upload-btn { display: block; cursor: pointer; }
+
+      .char-count { float: right; font-size: 12px; opacity: 0.6; }
+      .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+      .success-panel {
+        background: #fff; border: 1.5px solid var(--orange, #e8862a);
+        text-align: center; padding: 36px 24px;
+      }
+      .success-panel .big { font-size: 40px; display: block; margin-bottom: 8px; }
+      button[type="submit"][disabled] { opacity: 0.6; cursor: not-allowed; }
+    </style>
   </head>
   <body>
     <div class="grain"></div>
@@ -41,12 +168,14 @@
         </a>
         <nav class="links">
           <a href="index.html">Home</a>
-          <a href="listings.html">Listings</a>
+          <a href="rentals.html">Find an Apartment</a>
+          <a href="sales.html">For Sale</a>
+          <a href="hotels.html">Book a Hotel</a>
           <a href="list-property.html" class="current">List a Property</a>
           <a href="contact.html">Contact</a>
         </nav>
         <div style="display: flex; align-items: center; gap: 10px">
-          <a href="contact.html" class="cta-btn">Talk to Us</a>
+          
           <button class="mobile-toggle" aria-label="Toggle menu">
             <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round">
               <line x1="3" y1="6" x2="21" y2="6" />
@@ -62,533 +191,742 @@
       <div class="page-hero-inner">
         <div class="crumb"><a href="index.html">Home</a> / List a Property</div>
         <h1>
-          We're building Yola's trusted property directory —
-          <span class="script">help us help you.</span>
+          List your place on AbodeKing —
+          <span class="script">free, and verified.</span>
         </h1>
         <p class="lead">
-          Give us a few minutes, give us your collaboration, and let's connect
-          your property with the right people. Free. Verified. Reliable.
+          Tell us about it in a few minutes. We only ask what fits what you're
+          listing. Our team then visits to verify it before it goes live.
         </p>
       </div>
     </section>
 
     <section class="section">
-      <div class="section-head">
-        <h2>A platform that works for you</h2>
-        <p>
-          Whichever side of the market you're on, AbodeKing is built around
-          getting you real, verified connections.
-        </p>
-      </div>
-      <div class="audience-grid">
-        <div class="audience-card">
-          <span class="tag">Property Owners</span>
-          <h3>For Property Owners</h3>
-          <ul>
-            <li>Get real tenants</li>
-            <li>Free listing</li>
-            <li>Global visibility</li>
-            <li>Verified accuracy</li>
-            <li>You stay in control</li>
-            <li>Build trust</li>
-          </ul>
-        </div>
-        <div class="audience-card">
-          <span class="tag">Hotels &amp; Guest Houses</span>
-          <h3>For Hotels &amp; Guest Houses</h3>
-          <ul>
-            <li>More guests</li>
-            <li>Free listing</li>
-            <li>Verified location</li>
-            <li>Reach locals &amp; travelers</li>
-            <li>Build trust</li>
-          </ul>
-        </div>
-        <div class="audience-card">
-          <span class="tag">Agents &amp; Agencies</span>
-          <h3>For Agents &amp; Agencies</h3>
-          <ul>
-            <li>More listings</li>
-            <li>Wider exposure</li>
-            <li>Verified properties</li>
-            <li>Build your reputation</li>
-            <li>Grow your business</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top: 0">
-      <div class="section-head">
-        <h2>Our promise to you</h2>
-        <p>
-          At AbodeKing, we don't just list properties — we connect people with
-          opportunities, build trust through verified information, and create a
-          seamless property search experience.
-        </p>
-      </div>
       <div class="promise-row">
         <div class="promise-item">
           <div class="ico">📷</div>
-          <h4>Verified Photos</h4>
-          <p>
-            We capture real exterior photos of your property before it goes live
-            — no stock images, no guesswork.
-          </p>
+          <h4>Real Photos</h4>
+          <p>We take real photos on our visit. No stock images.</p>
         </div>
         <div class="promise-item">
           <div class="ico">🤝</div>
-          <h4>Owner Consent</h4>
-          <p>
-            Nothing is listed without your explicit permission. You stay in
-            control of what's shown and when.
-          </p>
+          <h4>Your Consent</h4>
+          <p>Nothing goes live without your permission, and you can withdraw it at any time.</p>
         </div>
         <div class="promise-item">
-          <div class="ico">📍</div>
-          <h4>Accurate Location</h4>
-          <p>
-            Exact address or GPS location, confirmed on the ground — so genuine
-            seekers can find you with confidence.
-          </p>
+          <div class="ico">🔒</div>
+          <h4>Private Contacts</h4>
+          <p>Your phone and email come only to us. They never appear on the site.</p>
         </div>
       </div>
     </section>
 
     <section class="section" style="padding-top: 0">
       <div class="section-head">
-        <h2>Tell us about your property</h2>
-        <p>
-          Send us the details below and our team will visit to verify and
-          photograph it before it goes live — completely free. Fields marked *
-          are required.
+        <h2>Tell us about your place</h2>
+        <p>Fields marked * are required. Everything else helps, but you can skip it.</p>
+      </div>
+
+      <form class="form-shell wide" id="list-form" novalidate>
+        <div class="draft-note is-hidden" id="draft-note">
+          <span>We kept what you filled in last time on this device.</span>
+          <button type="button" class="linklike" id="draft-clear">Start over</button>
+        </div>
+
+        <!-- Honeypot: real people never see or fill this -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <!-- 1. What are you listing? -->
+        <div class="form-section">
+          <h4>What are you listing? *</h4>
+          <div class="kind-grid" role="radiogroup" aria-label="What are you listing">
+            <label class="kind-card">
+              <input type="radio" name="listing_kind" value="Stay" required />
+              <span class="k-ico">🏨</span>
+              <span class="k-title">Hotel / Guest House / Short-let</span>
+              <span class="k-sub">Places to stay by the night</span>
+            </label>
+            <label class="kind-card">
+              <input type="radio" name="listing_kind" value="Rent" />
+              <span class="k-ico">🔑</span>
+              <span class="k-title">For Rent</span>
+              <span class="k-sub">Houses, flats, shops, offices</span>
+            </label>
+            <label class="kind-card">
+              <input type="radio" name="listing_kind" value="Sale" />
+              
+              <span class="k-ico">🏠</span>
+              <span class="k-title">For Sale</span>
+              <span class="k-sub">Buildings to sell</span>
+            </label>
+            <label class="kind-card">
+              <input type="radio" name="listing_kind" value="Land" />
+              
+              <span class="k-ico">📐</span>
+              <span class="k-title">Land</span>
+              <span class="k-sub">Plots to sell or lease</span>
+            </label>
+          </div>
+
+
+        </div>
+
+        <!-- 2. Type of stay -->
+        <fieldset class="cond form-section" id="sec-type" data-when="listing_kind=Stay">
+          <h4>What kind of place is it? *</h4>
+          <div class="type-grid" role="radiogroup" aria-label="Type of place">
+            <label class="type-card">
+              <input type="radio" name="property_type" value="Hotel" required />
+              <span class="k-title">Hotel</span>
+              <span class="k-sub">Several room types, front desk</span>
+            </label>
+            <label class="type-card">
+              <input type="radio" name="property_type" value="Guest House" />
+              <span class="k-title">Guest House</span>
+              <span class="k-sub">Smaller, fewer rooms</span>
+            </label>
+            <label class="type-card">
+              <input type="radio" name="property_type" value="Short-let Apartment" />
+              <span class="k-title">Short-let Apartment</span>
+              <span class="k-sub">A whole flat, booked by the night</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 2b. Type of rental -->
+        <fieldset class="cond form-section" id="sec-rent-type" data-when="listing_kind=Rent">
+          <h4>What are you renting out? *</h4>
+          <div class="type-grid" role="radiogroup" aria-label="Type of property">
+            <label class="type-card">
+              <input type="radio" name="property_type" value="House" required />
+              <span class="k-title">House</span>
+              <span class="k-sub">Whole house or bungalow</span>
+            </label>
+            <label class="type-card">
+              <input type="radio" name="property_type" value="Flat" />
+              <span class="k-title">Flat / Apartment</span>
+              <span class="k-sub">Part of a building</span>
+            </label>
+            <label class="type-card">
+              <input type="radio" name="property_type" value="Shop" />
+              <span class="k-title">Shop</span>
+              <span class="k-sub">Retail space</span>
+            </label>
+            <label class="type-card">
+              <input type="radio" name="property_type" value="Office" />
+              <span class="k-title">Office</span>
+              <span class="k-sub">Office or workspace</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 2c. Type of sale -->
+        <fieldset class="cond form-section" id="sec-sale-type" data-when="listing_kind=Sale">
+          <h4>What are you selling? *</h4>
+          <div class="type-grid" role="radiogroup" aria-label="Type of property">
+            <label class="type-card">
+              <input type="radio" name="property_type" value="House" required />
+              <span class="k-title">House</span>
+              <span class="k-sub">Whole house or bungalow</span>
+            </label>
+            <label class="type-card">
+              <input type="radio" name="property_type" value="Flat" />
+              <span class="k-title">Flat / Apartment</span>
+              <span class="k-sub">Part of a building</span>
+            </label>
+            <label class="type-card">
+              <input type="radio" name="property_type" value="Shop" />
+              <span class="k-title">Shop</span>
+              <span class="k-sub">Retail space</span>
+            </label>
+            <label class="type-card">
+              <input type="radio" name="property_type" value="Office" />
+              <span class="k-title">Office</span>
+              <span class="k-sub">Office or workspace</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 2d. Type of land -->
+        <fieldset class="cond form-section" id="sec-land-type" data-when="listing_kind=Land">
+          <h4>What land is it? *</h4>
+          <div class="type-grid" role="radiogroup" aria-label="Type of land">
+            <label class="type-card">
+              <input type="radio" name="property_type" value="Land" required />
+              <span class="k-title">Plot of land</span>
+              <span class="k-sub">Residential, commercial or farm plot</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Everything below appears once a stay or rental type is chosen -->
+        <fieldset class="cond" id="stay-body" data-when="listing_kind=Stay|Rent|Sale|Land & property_type=*">
+
+          <!-- About the place -->
+          <div class="form-section">
+            <h4>About the place</h4>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="name">Name of the place *</label>
+                <input id="name" name="name" type="text" required maxlength="120" placeholder="e.g. Jimeta Royal Suites" />
+              </div>
+              <div class="field">
+                <label for="neighborhood">Neighborhood *</label>
+                <select id="neighborhood" name="neighborhood" required>
+                  <option value="">Loading…</option>
+                </select>
+              </div>
+              <fieldset class="cond field" data-when="neighborhood=__other">
+                <label for="neighborhood_other">Type the neighborhood *</label>
+                <input id="neighborhood_other" name="neighborhood_other" type="text" required maxlength="60" placeholder="e.g. Doubeli" />
+              </fieldset>
+              <div class="field full">
+                <label for="address">Street address *</label>
+                <input id="address" name="address" type="text" required maxlength="200" placeholder="e.g. 12 Galadima Aminu Way" />
+              </div>
+              <div class="field">
+                <label for="landmark">Nearby landmark</label>
+                <input id="landmark" name="landmark" type="text" maxlength="120" placeholder="e.g. Opposite FMC Yola" />
+              </div>
+              <div class="field">
+                <label for="nearest_major_road">Nearest main road</label>
+                <input id="nearest_major_road" name="nearest_major_road" type="text" maxlength="80" placeholder="e.g. Numan Road" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotel / Guest House: rooms -->
+          <fieldset class="cond form-section" data-when="property_type=Hotel|Guest House">
+            <h4>Rooms and prices</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label for="rooms_total">Total rooms</label>
+                <input id="rooms_total" name="rooms_total" type="number" inputmode="numeric" min="1" max="1000" step="1" />
+              </div>
+              <div class="field">
+                <label for="number_of_floors">Floors</label>
+                <input id="number_of_floors" name="number_of_floors" type="number" inputmode="numeric" min="1" max="50" step="1" placeholder="e.g. 2" />
+              </div>
+            </div>
+
+            <div class="room-head">
+              <h5>Room types</h5>
+              <button type="button" class="btn-ghost" id="room-add">+ Add a room type</button>
+            </div>
+            <p class="hint" style="margin-top: 0">
+              One row for each kind of room. Enter the full nightly price, e.g.
+              25000. Leave the price blank if you'd rather tell us on the phone.
+            </p>
+            <div id="room-list"></div>
+            <div class="room-summary" id="room-summary"></div>
+          </fieldset>
+
+          <!-- Short-let: the apartment -->
+          <fieldset class="cond form-section" data-when="property_type=Short-let Apartment">
+            <h4>The apartment</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label for="bedrooms">Bedrooms *</label>
+                <input id="bedrooms" name="bedrooms" type="number" inputmode="numeric" min="0" max="20" step="1" required placeholder="0 for a studio" />
+              </div>
+              <div class="field">
+                <label for="bathrooms">Bathrooms</label>
+                <input id="bathrooms" name="bathrooms" type="number" inputmode="numeric" min="0" max="20" step="1" />
+              </div>
+              <div class="field">
+                <label for="furnished_status">Furnishing</label>
+                <select id="furnished_status" name="furnished_status">
+                  <option value="">Select…</option>
+                  <option>Fully furnished</option>
+                  <option>Semi-furnished</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="shortlet_price">Price per night (₦)</label>
+                <input id="shortlet_price" name="shortlet_price" class="naira" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 35000" />
+                <small class="field-hint" data-naira-for="shortlet_price">Leave blank if you'd rather tell us on the phone.</small>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Rental: rent and fees -->
+          <fieldset class="cond form-section" data-when="listing_kind=Rent">
+            <h4>Rent and fees</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label for="rent_price">Rent (₦) *</label>
+                <input id="rent_price" name="rent_price" class="naira" type="number" inputmode="numeric" min="0" step="1" required placeholder="e.g. 1500000" />
+                <small class="field-hint" data-naira-for="rent_price">Enter the full amount in naira.</small>
+              </div>
+              <div class="field">
+                <label for="payment_cycle">Rent is paid *</label>
+                <select id="payment_cycle" name="payment_cycle" required>
+                  <option value="">Select…</option>
+                  <option>Yearly</option>
+                  <option>Two years</option>
+                  <option>Quarterly</option>
+                  <option>Monthly</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="agency_fee_type">Agency fee</label>
+                <select id="agency_fee_type" name="agency_fee_type">
+                  <option value="">Select…</option>
+                  <option>Percentage of rent</option>
+                  <option>Fixed amount</option>
+                  <option>None</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="agency_fee_value">Agency fee amount</label>
+                <input id="agency_fee_value" name="agency_fee_value" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 10 for 10%, or 150000" />
+              </div>
+              <div class="field">
+                <label for="service_charge">Service charge (₦ a year)</label>
+                <input id="service_charge" name="service_charge" class="naira" type="number" inputmode="numeric" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="inspection_fee">Inspection fee (₦)</label>
+                <input id="inspection_fee" name="inspection_fee" class="naira" type="number" inputmode="numeric" min="0" step="1" />
+              </div>
+
+              <!-- House and Flat: rooms -->
+              <div class="field" data-when="listing_kind=Rent & property_type=House|Flat">
+                <label for="r_bedrooms">Bedrooms</label>
+                <input id="r_bedrooms" name="r_bedrooms" type="number" inputmode="numeric" min="0" max="20" step="1" />
+              </div>
+              <div class="field" data-when="listing_kind=Rent & property_type=House|Flat">
+                <label for="r_bathrooms">Bathrooms</label>
+                <input id="r_bathrooms" name="r_bathrooms" type="number" inputmode="numeric" min="0" max="20" step="1" />
+              </div>
+
+              <!-- Shop and Office: toilets are stored in bathrooms -->
+              <div class="field" data-when="listing_kind=Rent & property_type=Shop|Office">
+                <label for="r_toilets">Toilets</label>
+                <input id="r_toilets" name="r_toilets" type="number" inputmode="numeric" min="0" max="20" step="1" />
+              </div>
+
+              <!-- House, Flat and Office: floors in the building -->
+              <div class="field" data-when="listing_kind=Rent & property_type=House|Flat|Office">
+                <label for="r_floors">Floors in the building</label>
+                <input id="r_floors" name="r_floors" type="number" inputmode="numeric" min="1" max="50" step="1" />
+              </div>
+
+              <!-- All rental types -->
+              <div class="field">
+                <label for="r_floor_size">Floor size (sqm)</label>
+                <input id="r_floor_size" name="r_floor_size" type="number" inputmode="numeric" min="1" step="1" />
+              </div>
+
+              <!-- House, Flat and Office: furnishing -->
+              <div class="field" data-when="listing_kind=Rent & property_type=House|Flat|Office">
+                <label for="r_furnished">Furnishing</label>
+                <select id="r_furnished" name="r_furnished">
+                  <option value="">Select…</option>
+                  <option>Fully furnished</option>
+                  <option>Semi-furnished</option>
+                  <option>Unfurnished</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="nearest_market">Nearest market</label>
+                <input id="nearest_market" name="nearest_market" type="text" maxlength="80" />
+              </div>
+              <div class="field">
+                <label for="nearest_school">Nearest school</label>
+                <input id="nearest_school" name="nearest_school" type="text" maxlength="80" />
+              </div>
+              <div class="field">
+                <label for="nearest_hospital">Nearest hospital</label>
+                <input id="nearest_hospital" name="nearest_hospital" type="text" maxlength="80" />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Sale and Land: price, title and fees -->
+          <fieldset class="cond form-section" data-when="listing_kind=Sale|Land">
+            <h4>Price and title</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label for="sale_price">Price (₦) *</label>
+                <input id="sale_price" name="sale_price" class="naira" type="number" inputmode="numeric" min="0" step="1" required placeholder="e.g. 85000000" />
+                <small class="field-hint" data-naira-for="sale_price">Enter the full amount in naira.</small>
+              </div>
+              <div class="field">
+                <label for="sale_title">Title document *</label>
+                <select id="sale_title" name="sale_title" required>
+                  <option value="">Select…</option>
+                  <option>C of O</option>
+                  <option>R of O</option>
+                  <option>Mai Ungwa</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sale_payment">Payment *</label>
+                <select id="sale_payment" name="sale_payment" required>
+                  <option value="">Select…</option>
+                  <option>Outright</option>
+                  <option>Monthly installments</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sale_agency_fee">Agency fee</label>
+                <select id="sale_agency_fee" name="sale_agency_fee">
+                  <option value="">Select…</option>
+                  <option>5% of sale price</option>
+                  <option>Fixed amount</option>
+                  <option>None</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sale_service_charge">Service charge (₦ a year)</label>
+                <input id="sale_service_charge" name="sale_service_charge" class="naira" type="number" inputmode="numeric" min="0" step="1" />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Sale: the property, by type -->
+          <fieldset class="cond form-section" data-when="listing_kind=Sale">
+            <h4>The property</h4>
+            <div class="form-grid">
+              <div class="field" data-when="listing_kind=Sale & property_type=House|Flat">
+                <label for="s_bedrooms">Bedrooms</label>
+                <input id="s_bedrooms" name="s_bedrooms" type="number" inputmode="numeric" min="0" max="20" step="1" />
+              </div>
+              <div class="field" data-when="listing_kind=Sale & property_type=House|Flat">
+                <label for="s_bathrooms">Bathrooms</label>
+                <input id="s_bathrooms" name="s_bathrooms" type="number" inputmode="numeric" min="0" max="20" step="1" />
+              </div>
+              <div class="field" data-when="listing_kind=Sale & property_type=Shop|Office">
+                <label for="s_toilets">Toilets</label>
+                <input id="s_toilets" name="s_toilets" type="number" inputmode="numeric" min="0" max="20" step="1" />
+              </div>
+              <div class="field" data-when="listing_kind=Sale & property_type=House|Flat|Office">
+                <label for="s_floors">Floors in the building</label>
+                <input id="s_floors" name="s_floors" type="number" inputmode="numeric" min="1" max="50" step="1" />
+              </div>
+              <div class="field" data-when="listing_kind=Sale & property_type=House">
+                <label for="s_plot">Plot size (sqm)</label>
+                <input id="s_plot" name="s_plot" type="number" inputmode="decimal" min="1" step="0.1" />
+              </div>
+              <div class="field" data-when="listing_kind=Sale & property_type=Flat|Shop|Office">
+                <label for="s_floor_size">Floor size (sqm)</label>
+                <input id="s_floor_size" name="s_floor_size" type="number" inputmode="numeric" min="1" step="1" />
+              </div>
+              <div class="field" data-when="listing_kind=Sale & property_type=House|Flat|Office">
+                <label for="s_furnished">Furnishing</label>
+                <select id="s_furnished" name="s_furnished">
+                  <option value="">Select…</option>
+                  <option>Fully furnished</option>
+                  <option>Semi-furnished</option>
+                  <option>Unfurnished</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Land: the plot -->
+          <fieldset class="cond form-section" data-when="listing_kind=Land">
+            <h4>The plot</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label for="l_plot">Plot size (sqm) *</label>
+                <input id="l_plot" name="l_plot" type="number" inputmode="decimal" min="1" step="0.1" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Building (both) -->
+          <div class="form-section">
+            <h4>The building</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label for="year_built">Year built</label>
+                <input id="year_built" name="year_built" type="number" inputmode="numeric" min="1900" step="1" placeholder="e.g. 2018" />
+              </div>
+              <div class="field">
+                <label for="overall_condition">Condition</label>
+                <select id="overall_condition" name="overall_condition">
+                  <option value="">Select…</option>
+                  <option>Excellent</option>
+                  <option>Good</option>
+                  <option>Fair</option>
+                  <option>Needs renovation</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Utilities -->
+          <div class="form-section">
+            <h4>Power, water, security and parking</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label for="power_source">Power</label>
+                <select id="power_source" name="power_source">
+                  <option value="">Select…</option>
+                  <option>Grid only</option>
+                  <option>Grid + Generator</option>
+                  <option>Grid + Solar / Inverter</option>
+                  <option>Grid + Generator + Solar</option>
+                  <option>Generator only</option>
+                  <option>Solar only</option>
+                </select>
+              </div>
+              <fieldset class="cond field" data-when="power_source=*">
+                <label for="power_hours">Power per day</label>
+                <select id="power_hours" name="power_hours">
+                  <option value="">Select…</option>
+                  <option>24 hours</option>
+                  <option>18–23 hours</option>
+                  <option>12–17 hours</option>
+                  <option>Under 12 hours</option>
+                </select>
+              </fieldset>
+              <div class="field">
+                <label for="water_source">Water</label>
+                <select id="water_source" name="water_source">
+                  <option value="">Select…</option>
+                  <option>Borehole</option>
+                  <option>Public mains</option>
+                  <option>Borehole + mains</option>
+                  <option>Water vendor / tanker</option>
+                </select>
+              </div>
+              <fieldset class="cond field" data-when="water_source=*">
+                <label for="water_hours">Water availability</label>
+                <select id="water_hours" name="water_hours">
+                  <option value="">Select…</option>
+                  <option>Always available</option>
+                  <option>Most of the day</option>
+                  <option>Some hours daily</option>
+                </select>
+              </fieldset>
+              <div class="field">
+                <label for="security_type">Security</label>
+                <select id="security_type" name="security_type">
+                  <option value="">Select…</option>
+                  <option>Gated, with guard</option>
+                  <option>Gated, guard and CCTV</option>
+                  <option>Guard only</option>
+                  <option>Gated only</option>
+                  <option>None</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="parking_type">Parking</label>
+                <select id="parking_type" name="parking_type">
+                  <option value="">Select…</option>
+                  <option>On-site compound</option>
+                  <option>Street parking</option>
+                  <option>No parking</option>
+                </select>
+              </div>
+              <fieldset class="cond field" data-when="parking_type=On-site compound">
+                <label for="parking_capacity">Cars that fit</label>
+                <select id="parking_capacity" name="parking_capacity">
+                  <option value="">Select…</option>
+                  <option>1–2 cars</option>
+                  <option>3–5 cars</option>
+                  <option>6–15 cars</option>
+                  <option>16–30 cars</option>
+                  <option>Over 30 cars</option>
+                </select>
+              </fieldset>
+            </div>
+          </div>
+
+          <!-- Facilities -->
+          <div class="form-section">
+            <h4>Facilities</h4>
+            <p class="hint" style="margin-top: 0">Tap everything guests get.</p>
+            <div class="chip-row" id="amenities">
+              <label class="chip" data-when="property_type=Hotel|Guest House"><input type="checkbox" name="amenities" value="24-hour front desk" />24-hour front desk</label>
+              <label class="chip"><input type="checkbox" name="amenities" value="Air conditioning" />Air conditioning</label>
+              <label class="chip"><input type="checkbox" name="amenities" value="Wi-Fi" />Wi-Fi</label>
+              <label class="chip"><input type="checkbox" name="amenities" value="Generator backup" />Generator backup</label>
+              <label class="chip"><input type="checkbox" name="amenities" value="DSTV / Satellite TV" />DSTV / Satellite TV</label>
+              <label class="chip"><input type="checkbox" name="amenities" value="CCTV" />CCTV</label>
+              <label class="chip"><input type="checkbox" name="amenities" value="Airport pickup" />Airport pickup</label>
+              <label class="chip" data-when="property_type=Hotel|Guest House"><input type="checkbox" name="amenities" value="Restaurant" />Restaurant</label>
+              <label class="chip" data-when="property_type=Hotel|Guest House"><input type="checkbox" name="amenities" value="Bar / Lounge" />Bar / Lounge</label>
+              <label class="chip" data-when="property_type=Hotel|Guest House"><input type="checkbox" name="amenities" value="Room service" />Room service</label>
+              <label class="chip" data-when="property_type=Hotel|Guest House"><input type="checkbox" name="amenities" value="Laundry service" />Laundry service</label>
+              <label class="chip" data-when="property_type=Hotel|Guest House"><input type="checkbox" name="amenities" value="Swimming pool" />Swimming pool</label>
+              <label class="chip" data-when="property_type=Hotel|Guest House"><input type="checkbox" name="amenities" value="Conference hall" />Conference hall</label>
+              <label class="chip" data-when="property_type=Hotel|Guest House"><input type="checkbox" name="amenities" value="Gym" />Gym</label>
+              <label class="chip" data-when="property_type=Short-let Apartment"><input type="checkbox" name="amenities" value="Equipped kitchen" />Equipped kitchen</label>
+              <label class="chip" data-when="property_type=Short-let Apartment"><input type="checkbox" name="amenities" value="Washing machine" />Washing machine</label>
+              <label class="chip" data-when="property_type=Short-let Apartment"><input type="checkbox" name="amenities" value="Solar / Inverter" />Solar / Inverter</label>
+              <label class="chip" data-when="property_type=Short-let Apartment"><input type="checkbox" name="amenities" value="Workspace" />Workspace</label>
+            </div>
+            <div class="form-grid" style="margin-top: 16px">
+              <div class="field full">
+                <label for="special_features">Anything special?</label>
+                <input id="special_features" name="special_features" type="text" maxlength="200" placeholder="e.g. Rooftop view, quiet street, close to the airport" />
+              </div>
+              <div class="field full">
+                <label for="summary">Describe the place <span class="char-count" id="summary-count">0 / 600</span></label>
+                <textarea id="summary" name="summary" rows="4" maxlength="600" placeholder="A few sentences in your own words: what guests like about it."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photos -->
+          <div class="form-section">
+            <h4>Photos</h4>
+            <p class="hint" style="margin-top: 0">
+              Optional, but they help us verify faster. Large phone photos are
+              shrunk before upload to save your data.
+            </p>
+            <div class="form-grid">
+              <div class="field">
+                <label>Outside</label>
+                <div class="upload-field" data-photo="exterior">
+                  <label class="upload-btn" for="file-exterior">📷 Add a photo of the outside</label>
+                  <input type="file" id="file-exterior" accept="image/jpeg,image/png,image/webp" />
+                  <img class="upload-preview" alt="Outside photo preview" />
+                  <span class="upload-status" aria-live="polite"></span>
+                  <button type="button" class="linklike upload-remove is-hidden">Remove</button>
+                  <input type="hidden" name="photo_exterior" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Inside</label>
+                <div class="upload-field" data-photo="interior">
+                  <label class="upload-btn" for="file-interior">📷 Add a photo of a room</label>
+                  <input type="file" id="file-interior" accept="image/jpeg,image/png,image/webp" />
+                  <img class="upload-preview" alt="Inside photo preview" />
+                  <span class="upload-status" aria-live="polite"></span>
+                  <button type="button" class="linklike upload-remove is-hidden">Remove</button>
+                  <input type="hidden" name="photo_interior" />
+                </div>
+              </div>
+              <div class="field">
+                <label>One more</label>
+                <div class="upload-field" data-photo="extra">
+                  <label class="upload-btn" for="file-extra">📷 Add another photo</label>
+                  <input type="file" id="file-extra" accept="image/jpeg,image/png,image/webp" />
+                  <img class="upload-preview" alt="Extra photo preview" />
+                  <span class="upload-status" aria-live="polite"></span>
+                  <button type="button" class="linklike upload-remove is-hidden">Remove</button>
+                  <input type="hidden" name="photo_extra" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Your details (private) -->
+          <div class="form-section">
+            <h4>Your details 🔒</h4>
+            <p class="hint" style="margin-top: 0">
+              These come only to AbodeKing so we can arrange the visit. They never
+              appear on the site.
+            </p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="owner_name">Your full name *</label>
+                <input id="owner_name" name="owner_name" type="text" required maxlength="100" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="owner_phone">Your phone number *</label>
+                <input id="owner_phone" name="owner_phone" class="ng-phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="e.g. 0803 123 4567" />
+              </div>
+              <div class="field full">
+                <label for="owner_email">Your email</label>
+                <input id="owner_email" name="owner_email" type="email" maxlength="120" autocomplete="email" placeholder="you@email.com" />
+              </div>
+              <div class="field full">
+                <label>You are the… *</label>
+                <div class="chip-row" role="radiogroup" aria-label="Your role">
+                  <label class="chip"><input type="radio" name="submitter_role" value="Owner" required />Owner</label>
+                  <label class="chip"><input type="radio" name="submitter_role" value="Manager" />Manager</label>
+                  <label class="chip"><input type="radio" name="submitter_role" value="Agent" />Agent</label>
+                </div>
+              </div>
+            </div>
+
+            <fieldset class="cond" data-when="property_type=Hotel|Guest House" style="margin-top: 18px">
+              <h5 style="margin: 0 0 4px; font-size: 15px">Front desk contact (optional)</h5>
+              <p class="hint" style="margin-top: 0">
+                For our records only. For now, guests contact AbodeKing, not you.
+              </p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="front_desk_phone">Front desk phone</label>
+                  <input id="front_desk_phone" name="front_desk_phone" class="ng-phone" type="tel" inputmode="tel" />
+                </div>
+                <div class="field">
+                  <label for="front_desk_email">Front desk email</label>
+                  <input id="front_desk_email" name="front_desk_email" type="email" maxlength="120" />
+                </div>
+                <fieldset class="cond field full" data-when="front_desk_phone=*">
+                  <label class="checkbox-row" style="margin: 0">
+                    <input type="checkbox" name="fd_whatsapp_same" checked />
+                    <span>WhatsApp is on this same number</span>
+                  </label>
+                </fieldset>
+                <fieldset class="cond field" data-when="front_desk_phone=* & fd_whatsapp_same!=yes">
+                  <label for="front_desk_whatsapp">Front desk WhatsApp</label>
+                  <input id="front_desk_whatsapp" name="front_desk_whatsapp" class="ng-phone" type="tel" inputmode="tel" />
+                </fieldset>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Consents -->
+          <div class="form-section" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0">
+            <h4>Your permission *</h4>
+            <label class="checkbox-row">
+              <input type="checkbox" name="consent_visit" required />
+              <span>
+                <span data-when="submitter_role!=Agent">I agree</span><span data-when="submitter_role=Agent">I'm authorised by the owner, and I agree</span>
+                that AbodeKing may visit the place to verify it and take photos.
+              </span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" name="consent_list" required />
+              <span>
+                I agree that AbodeKing may list it on the site once it's verified.
+              </span>
+            </label>
+            <p class="hint">You can withdraw either permission at any time by emailing info@abodeking.com.</p>
+          </div>
+
+          <div class="form-alert is-hidden" id="form-alert" role="alert"></div>
+
+          <button
+            type="submit"
+            id="submit-btn"
+            class="cta-btn"
+            style="background: var(--orange); margin-top: 20px; width: 100%; text-align: center; border: none"
+          >
+            Send for verification
+          </button>
+          <p class="form-note">
+            Our team will call you to arrange a visit. Questions? Email
+            <strong>info@abodeking.com</strong> or call <strong>0907 516 0747</strong>.
+          </p>
+        </fieldset>
+      </form>
+
+      <div class="success-panel is-hidden" id="success" tabindex="-1">
+        <span class="big">✅</span>
+        <h2 style="margin: 0 0 8px">Thank you, <span id="success-name"></span>!</h2>
+        <p style="margin: 0 auto; max-width: 520px">
+          We've received <strong id="success-place"></strong>. Our team will call
+          you on <strong id="success-phone"></strong> to arrange a visit.
+        </p>
+        <p style="margin-top: 18px">
+          <a class="btn-ghost" href="hotels.html">See places to stay</a>
+          &nbsp;
+          <a class="btn-ghost" href="list-property.html">List another place</a>
         </p>
       </div>
-      <form class="form-shell wide" id="list-form">
-        <div class="form-section">
-          <h4>Your Contact Details</h4>
-          <div class="form-grid">
-            <div class="field">
-              <label for="owner_name">Full Name *</label>
-              <input
-                id="owner_name"
-                name="owner_name"
-                type="text"
-                required
-                placeholder="Your name"
-              />
-            </div>
-            <div class="field">
-              <label for="owner_phone">Phone Number *</label>
-              <input
-                id="owner_phone"
-                name="owner_phone"
-                type="tel"
-                required
-                placeholder="080…"
-              />
-            </div>
-            <div class="field full">
-              <label for="owner_email">Email Address</label>
-              <input
-                id="owner_email"
-                name="owner_email"
-                type="email"
-                placeholder="you@email.com"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <h4>Property Location</h4>
-          <div class="form-grid">
-            <div class="field">
-              <label for="property_category">Property Category *</label>
-              <select id="property_category" name="property_category" required>
-                <option value="">Select…</option>
-                <option>Residential</option>
-                <option>Commercial</option>
-                <option>Land</option>
-                <option>Hospitality</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="property_type">Property Type *</label>
-              <select id="property_type" name="property_type" required>
-                <option value="">Select…</option>
-                <option>Duplex</option>
-                <option>Bungalow</option>
-                <option>Flat / Apartment</option>
-                <option>Office Space</option>
-                <option>Shop / Warehouse</option>
-                <option>Residential Land</option>
-                <option>Hotel / Guest House</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label for="address">Address / Street *</label>
-              <input
-                id="address"
-                name="address"
-                type="text"
-                required
-                placeholder="e.g. 12 Sardauna Crescent"
-              />
-            </div>
-            <div class="field">
-              <label for="neighborhood">Neighborhood *</label>
-              <input
-                id="neighborhood"
-                name="neighborhood"
-                type="text"
-                required
-                placeholder="e.g. Jimeta GRA, Doubeli, Jambutu…"
-              />
-            </div>
-            <div class="field">
-              <label for="landmark">Nearby Landmark</label>
-              <input
-                id="landmark"
-                name="landmark"
-                type="text"
-                placeholder="e.g. Behind the State House of Assembly"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <h4>Property Details</h4>
-          <div class="form-grid">
-            <div class="field">
-              <label for="bedrooms">Bedrooms</label>
-              <input
-                id="bedrooms"
-                name="bedrooms"
-                type="number"
-                min="0"
-                placeholder="0"
-              />
-            </div>
-            <div class="field">
-              <label for="toilets">Toilets / Bathrooms</label>
-              <input
-                id="toilets"
-                name="toilets"
-                type="number"
-                min="0"
-                placeholder="0"
-              />
-            </div>
-            <div class="field">
-              <label for="number_of_floors">Number of Floors</label>
-              <input
-                id="number_of_floors"
-                name="number_of_floors"
-                type="number"
-                min="0"
-                placeholder="1"
-              />
-            </div>
-            <div class="field">
-              <label for="plot_size_sqm">Plot / Floor Size (sqm)</label>
-              <input
-                id="plot_size_sqm"
-                name="plot_size_sqm"
-                type="number"
-                min="0"
-                placeholder="e.g. 400"
-              />
-            </div>
-            <div class="field">
-              <label for="year_built">Year Built</label>
-              <input
-                id="year_built"
-                name="year_built"
-                type="number"
-                min="1900"
-                max="2026"
-                placeholder="e.g. 2020"
-              />
-            </div>
-            <div class="field">
-              <label for="overall_condition">Overall Condition</label>
-              <select id="overall_condition" name="overall_condition">
-                <option value="">Select…</option>
-                <option>Excellent</option>
-                <option>Good</option>
-                <option>Fair</option>
-                <option>Needs Renovation</option>
-                <option>Vacant Land</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label for="furnished_status">Furnished Status</label>
-              <select id="furnished_status" name="furnished_status">
-                <option value="">Select…</option>
-                <option>Fully Furnished</option>
-                <option>Semi-Furnished</option>
-                <option>Unfurnished</option>
-                <option>Not Applicable</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <h4>Utilities &amp; Security</h4>
-          <div class="form-grid">
-            <div class="field">
-              <label for="water_source">Water Source</label>
-              <input
-                id="water_source"
-                name="water_source"
-                type="text"
-                placeholder="e.g. Borehole"
-              />
-            </div>
-            <div class="field">
-              <label for="power_source">Power Source</label>
-              <input
-                id="power_source"
-                name="power_source"
-                type="text"
-                placeholder="e.g. PHCN + Generator"
-              />
-            </div>
-            <div class="field">
-              <label for="security_type">Security</label>
-              <input
-                id="security_type"
-                name="security_type"
-                type="text"
-                placeholder="e.g. Gated compound, guard"
-              />
-            </div>
-            <div class="field">
-              <label for="parking_type">Parking</label>
-              <input
-                id="parking_type"
-                name="parking_type"
-                type="text"
-                placeholder="e.g. Private compound"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <h4>Pricing &amp; Availability</h4>
-          <div class="form-grid">
-            <div class="field">
-              <label for="ppurpose">Purpose *</label>
-              <select id="ppurpose" name="purpose" required>
-                <option value="">Select…</option>
-                <option>For Sale</option>
-                <option>For Rent</option>
-                <option>Nightly Stay</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="payment_cycle">Payment Cycle</label>
-              <select id="payment_cycle" name="payment_cycle">
-                <option value="">Select…</option>
-                <option>Outright</option>
-                <option>Annual</option>
-                <option>Monthly</option>
-                <option>Nightly</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="unit_price">Price (₦) *</label>
-              <input
-                id="unit_price"
-                name="unit_price"
-                type="number"
-                min="0"
-                required
-                placeholder="e.g. 1200000"
-              />
-            </div>
-            <div class="field">
-              <label for="service_charge">Service Charge (if any)</label>
-              <input
-                id="service_charge"
-                name="service_charge"
-                type="text"
-                placeholder="e.g. ₦150,000/year"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <h4>Nearby (optional, helps seekers)</h4>
-          <div class="form-grid">
-            <div class="field">
-              <label for="nearest_market">Nearest Market</label>
-              <input
-                id="nearest_market"
-                name="nearest_market"
-                type="text"
-                placeholder="e.g. Jimeta Modern Market"
-              />
-            </div>
-            <div class="field">
-              <label for="nearest_school">Nearest School</label>
-              <input
-                id="nearest_school"
-                name="nearest_school"
-                type="text"
-                placeholder="e.g. AUN"
-              />
-            </div>
-            <div class="field">
-              <label for="nearest_hospital">Nearest Hospital</label>
-              <input
-                id="nearest_hospital"
-                name="nearest_hospital"
-                type="text"
-                placeholder="e.g. FMC Yola"
-              />
-            </div>
-            <div class="field">
-              <label for="nearest_major_road">Major Road</label>
-              <input
-                id="nearest_major_road"
-                name="nearest_major_road"
-                type="text"
-                placeholder="e.g. Numan Road"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <h4>Description</h4>
-          <div class="form-grid">
-            <div class="field full">
-              <label for="property_description">Property Description</label>
-              <textarea
-                id="property_description"
-                name="property_description"
-                rows="4"
-                placeholder="Describe the property in your own words…"
-              ></textarea>
-            </div>
-            <div class="field full">
-              <label for="special_features">Special Features</label>
-              <input
-                id="special_features"
-                name="special_features"
-                type="text"
-                placeholder="e.g. Boys' quarters, fitted kitchen, tarred access road"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <h4>Photos</h4>
-          <p class="hint">
-            Real exterior and interior photos help your listing get verified
-            faster — no stock images, please. Photos upload immediately when
-            selected; the form only submits the resulting image link.
-          </p>
-          <div class="form-grid">
-            <div class="field">
-              <label>Exterior Photo</label>
-              <div class="upload-field">
-                <div
-                  class="upload-btn"
-                  id="btn-exterior"
-                  onclick="openUploader('exterior')"
-                >
-                  📷 Click to upload exterior photo
-                </div>
-                <img
-                  class="upload-preview"
-                  id="preview-exterior"
-                  alt="Exterior preview"
-                />
-                <input
-                  type="hidden"
-                  id="photo_exterior_1"
-                  name="photo_exterior_1"
-                />
-              </div>
-            </div>
-            <div class="field">
-              <label>Interior Photo</label>
-              <div class="upload-field">
-                <div
-                  class="upload-btn"
-                  id="btn-interior"
-                  onclick="openUploader('interior')"
-                >
-                  📷 Click to upload interior photo
-                </div>
-                <img
-                  class="upload-preview"
-                  id="preview-interior"
-                  alt="Interior preview"
-                />
-                <input
-                  type="hidden"
-                  id="photo_interior_1"
-                  name="photo_interior_1"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="form-section"
-          style="border-bottom: none; margin-bottom: 0; padding-bottom: 0"
-        >
-          <label class="checkbox-row">
-            <input type="checkbox" name="consent_confirmed" required />
-            <span
-              >I confirm I am the owner or an authorized agent of this property,
-              and I consent to AbodeKing visiting, verifying, and listing it on
-              the platform.</span
-            >
-          </label>
-        </div>
-
-        <!-- Auto-filled by JS on submit — not shown to the user -->
-        <input type="hidden" name="property_id" />
-        <input type="hidden" name="timestamp" />
-        <input type="hidden" name="data_source" value="Owner Submission" />
-        <input
-          type="hidden"
-          name="verified_status"
-          value="Pending Verification"
-        />
-
-        <button
-          type="submit"
-          class="cta-btn"
-          style="
-            background: var(--orange);
-            margin-top: 20px;
-            width: 100%;
-            text-align: center;
-            border: none;
-          "
-        >
-          Submit Property for Verification
-        </button>
-        <p class="form-note">
-          Our team will contact you to schedule a visit, confirm photos, and
-          verify details before your listing goes live. This form is a demo —
-          connect it to your backend or email us directly at
-          <strong>abodekinghp@gmail.com</strong>.
-        </p>
-      </form>
     </section>
 
     <div class="trust-strip">
@@ -603,97 +941,720 @@
       <div class="foot-inner">
         <div class="foot-brand">
           <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
-            <path
-              d="M20 30 L50 8 L80 30"
-              fill="none"
-              stroke="#F0A93E"
-              stroke-width="9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+            <path d="M20 30 L50 8 L80 30" fill="none" stroke="#F0A93E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M12 55 L50 26 L88 55 V88 H12 Z" fill="#FBF7F0" />
           </svg>
           AbodeKing Homes &amp; Properties
         </div>
         <div class="foot-links">
           <a href="index.html">Home</a>
-          <a href="listings.html">Listings</a>
+          <a href="hotels.html">Book a Hotel</a>
           <a href="list-property.html">List a Property</a>
           <a href="contact.html">Contact</a>
         </div>
       </div>
       <div class="foot-bottom">
         <span>We are NOT a government agency. We do NOT collect tax.</span>
-        <span
-          >© 2026 AbodeKing Homes &amp; Properties · Proudly based in Yola,
-          Adamawa State.</span
-        >
+        <span>© 2026 AbodeKing Homes &amp; Properties · Proudly based in Yola, Adamawa State.</span>
       </div>
     </footer>
 
-    <!-- Cloudinary's browser upload widget — handles the actual file upload.
-     Sign up free at cloudinary.com, then replace the two placeholders below:
-       CLOUD_NAME    → found on your Cloudinary dashboard
-       UPLOAD_PRESET → create one under Settings → Upload → Upload presets,
-                        set its Signing Mode to "Unsigned" (required for
-                        direct browser uploads without a backend server) -->
-    <script src="https://upload-widget.cloudinary.com/global/all.js"></script>
-    <script src="common.js"></script>
     <script>
-      const CLOUD_NAME = "CLOUD_NAME"; // ← replace
-      const UPLOAD_PRESET = "UPLOAD_PRESET"; // ← replace
+      (function () {
+        "use strict";
 
-      function openUploader(fieldKey) {
-        if (CLOUD_NAME === "CLOUD_NAME") {
-          alert(
-            "Photo upload is not configured yet — set CLOUD_NAME and UPLOAD_PRESET in the script at the bottom of this page. See the comment above for how.",
+        // ===== Paste the same two values hotels.html uses =====
+        const SUPABASE_URL = "https://bzwctfcavxhsxvxhpyie.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_eJHODFHVtOJ-ApJC_P26SA_U70AoPsd";
+        // ======================================================
+
+        const BUCKET = "submission-photos";
+        const DRAFT_KEY = "ak_listing_draft_v1";
+        const DRAFT_DAYS = 14;
+        const MAX_BYTES = 10 * 1024 * 1024;
+        const ALLOWED = ["image/jpeg", "image/png", "image/webp"];
+        const MIN_NIGHTLY = 1000; // stops "25" meaning ₦25,000
+        const MAX_ROOM_TYPES = 12;
+        const HOTEL_TYPES = ["Hotel", "Guest House"];
+        const FALLBACK_NEIGHBORHOODS = [
+          "Abuja Road", "Airport / Kofare", "Barracks Road", "Bekaji / Old GRA",
+          "Galadima Aminu Way", "Girei Road", "Government House Area", "Hospital Road",
+          "Jambutu", "Jerngel", "Jimeta", "Karewa", "Lugere Road", "Madumari",
+          "Nassarawa", "Numan Road", "Old Yola / River Benue", "Rumde", "Sangere",
+          "Shagari", "Tidya", "Wuro Hausa", "Yola", "Yola Bypass",
+        ];
+
+        const form = document.getElementById("list-form");
+        const $ = (s, r) => (r || document).querySelector(s);
+        const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+        const configured =
+          !SUPABASE_URL.startsWith("PASTE") && !SUPABASE_KEY.startsWith("PASTE");
+
+        function sbHeaders(extra) {
+          // Same key in both headers: works for old anon keys and new sb_publishable_ keys.
+          return Object.assign(
+            { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY },
+            extra || {},
           );
-          return;
         }
-        cloudinary
-          .createUploadWidget(
-            {
-              cloudName: CLOUD_NAME,
-              uploadPreset: UPLOAD_PRESET,
-              sources: ["local", "camera"],
-              multiple: false,
-              maxFileSize: 8000000, // 8MB
-              folder: "abodeking-listings",
-            },
-            (error, result) => {
-              if (!error && result && result.event === "success") {
-                const url = result.info.secure_url;
-                document.getElementById("photo_" + fieldKey + "_1").value = url;
-                const preview = document.getElementById("preview-" + fieldKey);
-                preview.src = url;
-                preview.classList.add("show");
-                document.getElementById("btn-" + fieldKey).textContent =
-                  "✓ Photo uploaded — click to replace";
-                document
-                  .getElementById("btn-" + fieldKey)
-                  .classList.add("has-image");
-              }
-            },
-          )
-          .open();
-      }
 
-      document
-        .getElementById("list-form")
-        .addEventListener("submit", function (e) {
-          e.preventDefault();
-          const form = e.target;
-          form.querySelector('[name="property_id"]').value =
-            "AK-" +
-            new Date().getFullYear() +
-            "-" +
-            Math.random().toString(36).slice(2, 8).toUpperCase();
-          form.querySelector('[name="timestamp"]').value =
-            new Date().toISOString();
-          alert(
-            "Thanks! This demo form doesn't send data yet — connect it to your backend, or email abodekinghp@gmail.com directly. Photo links (if uploaded) are already captured in the hidden fields.",
-          );
+        // ---------- Mobile menu ----------
+        const toggle = $(".mobile-toggle");
+        if (toggle) {
+          toggle.addEventListener("click", () => {
+            const nav = $("nav.links");
+            if (nav) nav.classList.toggle("open");
+          });
+        }
+
+        // ---------- Reading values ----------
+        function val(name) {
+          const el = form.elements.namedItem(name);
+          if (!el) return "";
+          if (el.type === "checkbox") return el.checked ? "yes" : "";
+          return String(el.value || "").trim();
+        }
+        function isLive(name) {
+          let el = form.elements.namedItem(name);
+          if (!el) return false;
+          if (typeof el.length === "number" && !el.tagName) el = el[0];
+          return el && !el.matches(":disabled");
+        }
+        function txt(name) {
+          if (!isLive(name)) return null;
+          const v = val(name);
+          return v === "" ? null : v;
+        }
+        function num(name) {
+          const v = txt(name);
+          if (v === null) return null;
+          const n = Number(v);
+          return Number.isFinite(n) ? n : null;
+        }
+        const naira = (n) => "₦" + Math.round(n).toLocaleString("en-NG");
+
+        // ---------- Show only what's needed ----------
+        // data-when="field=a|b", "field!=a", "field=*" (any value), joined with "&"
+        function test(expr) {
+          return expr.split("&").every((part) => {
+            part = part.trim();
+            const neg = part.includes("!=");
+            const bits = part.split(neg ? "!=" : "=");
+            const v = val(bits[0].trim());
+            const opts = bits[1].split("|").map((s) => s.trim());
+            const hit = opts.includes("*") ? v !== "" : opts.includes(v);
+            return neg ? !hit : hit;
+          });
+        }
+
+        function refresh() {
+          $$("[data-when]").forEach((el) => {
+            const on = test(el.dataset.when);
+            el.classList.toggle("is-hidden", !on);
+            if (el.tagName === "FIELDSET") el.disabled = !on;
+            else $$("input,select,textarea", el).forEach((c) => (c.disabled = !on));
+          });
+          $$(".kind-card input, .type-card input, .chip input").forEach((i) => {
+            i.closest("label").classList.toggle("is-on", i.checked);
+          });
+          updateRooms();
+          updateSubmit();
+        }
+
+        // ---------- Neighborhoods ----------
+        let pendingNeighborhood = null;
+        async function loadNeighborhoods() {
+          let list = [];
+          if (configured) {
+            try {
+              const r = await fetch(SUPABASE_URL + "/rest/v1/stays?select=neighborhood", { headers: sbHeaders() });
+              if (r.ok) {
+                const rows = await r.json();
+                list = [...new Set(rows.map((x) => String(x.neighborhood || "").trim()).filter(Boolean))];
+              }
+            } catch (e) { /* use fallback */ }
+          }
+          if (!list.length) list = FALLBACK_NEIGHBORHOODS.slice();
+          list.sort((a, b) => a.localeCompare(b));
+
+          const sel = $("#neighborhood");
+          sel.innerHTML = "";
+          sel.add(new Option("Select…", ""));
+          list.forEach((n) => sel.add(new Option(n, n)));
+          sel.add(new Option("Other — type it", "__other"));
+          if (pendingNeighborhood) setNeighborhood(pendingNeighborhood);
+          refresh();
+        }
+        function setNeighborhood(v) {
+          const sel = $("#neighborhood");
+          if (sel.options.length <= 1) { pendingNeighborhood = v; return; }
+          if (v && ![...sel.options].some((o) => o.value === v)) {
+            sel.add(new Option(v, v), sel.options[sel.options.length - 1]);
+          }
+          sel.value = v;
+          pendingNeighborhood = null;
+        }
+
+        // ---------- Room types ----------
+        const roomList = $("#room-list");
+        const ROOM_NAMES = ["Standard", "Deluxe", "Executive", "Suite", "Single", "Double", "Twin", "Family", "Studio"];
+        const dl = document.createElement("datalist");
+        dl.id = "room-names";
+        ROOM_NAMES.forEach((n) => dl.appendChild(new Option(n)));
+        document.body.appendChild(dl);
+
+        function addRoom(d) {
+          d = d || {};
+          if (roomList.children.length >= MAX_ROOM_TYPES) return;
+          const row = document.createElement("div");
+          row.className = "room-row";
+          row.innerHTML =
+            '<div class="rc-type"><label>Room type *</label><input class="r-type" type="text" list="room-names" maxlength="40" required placeholder="e.g. Deluxe"></div>' +
+            '<div><label>How many</label><input class="r-count" type="number" inputmode="numeric" min="1" max="500" step="1"></div>' +
+            '<div><label>Sleeps</label><input class="r-sleeps" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="2"></div>' +
+            '<div><label>Bed</label><select class="r-bed"><option value="">—</option><option>Single</option><option>Double</option><option>Queen</option><option>King</option><option>Two singles</option></select></div>' +
+            '<div><label>Price / night (₦)</label><input class="r-price naira" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 25000"></div>' +
+            '<div class="rc-del"><button type="button" class="room-del" aria-label="Remove this room type">×</button></div>';
+          $(".r-type", row).value = d.type || "";
+          $(".r-count", row).value = d.count ?? "";
+          $(".r-sleeps", row).value = d.sleeps ?? "";
+          $(".r-bed", row).value = d.bed_type || "";
+          $(".r-price", row).value = d.price_per_night ?? "";
+          roomList.appendChild(row);
+          // a new row inherits disabled state from the fieldset, nothing else to do
+          updateRooms();
+          return row;
+        }
+
+        roomList.addEventListener("click", (e) => {
+          const btn = e.target.closest(".room-del");
+          if (!btn) return;
+          const row = btn.closest(".room-row");
+          if (roomList.children.length > 1) row.remove();
+          else $$("input,select", row).forEach((c) => (c.value = ""));
+          updateRooms();
+          saveDraftSoon();
         });
+        $("#room-add").addEventListener("click", () => {
+          const row = addRoom();
+          if (row) $(".r-type", row).focus();
+          saveDraftSoon();
+        });
+
+        function readRooms() {
+          return $$(".room-row", roomList)
+            .map((row) => {
+              const n = (sel) => {
+                const v = $(sel, row).value.trim();
+                return v === "" || !Number.isFinite(Number(v)) ? null : Number(v);
+              };
+              return {
+                type: $(".r-type", row).value.trim(),
+                count: n(".r-count"),
+                sleeps: n(".r-sleeps"),
+                bed_type: $(".r-bed", row).value || null,
+                price_per_night: n(".r-price"),
+              };
+            })
+            .filter((r) => r.type || r.count || r.price_per_night);
+        }
+
+        function updateRooms() {
+          const out = $("#room-summary");
+          if (!out) return;
+          const rooms = readRooms();
+          $("#room-add").disabled = roomList.children.length >= MAX_ROOM_TYPES;
+          if (!rooms.length) { out.textContent = ""; return; }
+          const sum = rooms.reduce((a, r) => a + (r.count || 0), 0);
+          const prices = rooms.map((r) => r.price_per_night).filter((p) => p >= MIN_NIGHTLY);
+          const total = Number($("#rooms_total").value) || 0;
+          $("#rooms_total").placeholder = sum ? String(sum) : "e.g. 24";
+
+          let s = rooms.length + (rooms.length === 1 ? " room type" : " room types");
+          if (sum) s += " · " + sum + " rooms";
+          if (prices.length) s += " · from " + naira(Math.min(...prices)) + " / night";
+          out.textContent = s;
+          if (total && sum > total) {
+            out.innerHTML = "";
+            out.append(s + " ");
+            const w = document.createElement("span");
+            w.className = "field-hint warn";
+            w.style.display = "inline";
+            w.textContent = "— that's more than the " + total + " total rooms above.";
+            out.appendChild(w);
+          }
+        }
+
+        // ---------- Field checks ----------
+        function normalizePhone(v) {
+          let p = String(v || "").replace(/[\s\-().]/g, "");
+          if (p.startsWith("+234")) p = "0" + p.slice(4);
+          else if (p.startsWith("234") && p.length === 13) p = "0" + p.slice(3);
+          return p;
+        }
+        const phoneOk = (v) => /^0[789][01]\d{8}$/.test(normalizePhone(v));
+
+        function checkField(el) {
+          if (el.classList.contains("ng-phone")) {
+            el.setCustomValidity(el.value.trim() && !phoneOk(el.value)
+              ? "Enter a Nigerian mobile number, e.g. 0803 123 4567." : "");
+          }
+          if (el.classList.contains("naira")) {
+            const n = Number(el.value);
+            el.setCustomValidity(el.value !== "" && n > 0 && n < MIN_NIGHTLY
+              ? "Enter the full amount in naira, e.g. 25000 for ₦25,000." : "");
+            const hint = $('[data-naira-for="' + el.id + '"]');
+            if (hint) {
+              hint.textContent = n >= MIN_NIGHTLY ? naira(n) + " per night"
+                : n > 0 ? "Did you mean " + naira(n * 1000) + "? Type the full amount."
+                : "Leave blank if you'd rather tell us on the phone.";
+              hint.classList.toggle("warn", n > 0 && n < MIN_NIGHTLY);
+            }
+          }
+        }
+
+        $("#year_built").max = String(new Date().getFullYear());
+
+        const summary = $("#summary");
+        const updateCount = () => ($("#summary-count").textContent = summary.value.length + " / 600");
+
+        // ---------- Photos ----------
+        let pending = 0;
+        let submitting = false;
+
+        function uuid() {
+          if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+          return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+        }
+
+        async function shrink(file) {
+          try {
+            if (file.type === "image/jpeg" && file.size <= 1.2 * 1024 * 1024) return file;
+            if (!window.createImageBitmap) return file;
+            const bmp = await createImageBitmap(file);
+            const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+            const c = document.createElement("canvas");
+            c.width = Math.round(bmp.width * scale);
+            c.height = Math.round(bmp.height * scale);
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(bmp, 0, 0, c.width, c.height);
+            if (bmp.close) bmp.close();
+            const out = await new Promise((res) => c.toBlob(res, "image/jpeg", 0.82));
+            return out && (out.size < file.size || !ALLOWED.includes(file.type)) ? out : file;
+          } catch (e) {
+            return file;
+          }
+        }
+
+        function uploadBlob(blob, path, onProgress) {
+          return new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", SUPABASE_URL + "/storage/v1/object/" + BUCKET + "/" + path);
+            const h = sbHeaders({ "Content-Type": blob.type, "x-upsert": "false", "cache-control": "3600" });
+            Object.keys(h).forEach((k) => xhr.setRequestHeader(k, h[k]));
+            xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100)); };
+            xhr.onload = () => xhr.status >= 200 && xhr.status < 300
+              ? resolve(SUPABASE_URL + "/storage/v1/object/public/" + BUCKET + "/" + path)
+              : reject(new Error("Upload failed (" + xhr.status + ")"));
+            xhr.onerror = () => reject(new Error("Network error"));
+            xhr.send(blob);
+          });
+        }
+
+        function setPhotoUI(slot, url, msg, isErr) {
+          const img = $(".upload-preview", slot);
+          const btn = $(".upload-btn", slot);
+          const status = $(".upload-status", slot);
+          if (url) { img.src = url; img.classList.add("show"); } else { img.removeAttribute("src"); img.classList.remove("show"); }
+          btn.classList.toggle("has-image", !!url);
+          status.textContent = msg || "";
+          status.classList.toggle("err", !!isErr);
+        }
+
+        $$("[data-photo]").forEach((slot) => {
+          const kind = slot.dataset.photo;
+          const file = $('input[type="file"]', slot);
+          const hidden = $('input[type="hidden"]', slot);
+          const btn = $(".upload-btn", slot);
+          const remove = $(".upload-remove", slot);
+          const defaultLabel = btn.textContent;
+
+          remove.addEventListener("click", () => {
+            hidden.value = "";
+            file.value = "";
+            btn.textContent = defaultLabel;
+            remove.classList.add("is-hidden");
+            setPhotoUI(slot, "", "");
+            saveDraftSoon();
+          });
+
+          file.addEventListener("change", async () => {
+            const f = file.files && file.files[0];
+            if (!f) return;
+            if (!configured) { setPhotoUI(slot, "", "Photo upload isn't connected yet.", true); return; }
+            pending++; updateSubmit();
+            const local = URL.createObjectURL(f);
+            setPhotoUI(slot, local, "Preparing…");
+            try {
+              const blob = await shrink(f);
+              if (!ALLOWED.includes(blob.type)) throw new Error("Please choose a JPG, PNG or WebP photo.");
+              if (blob.size > MAX_BYTES) throw new Error("That photo is over 10 MB. Please choose a smaller one.");
+              const ext = blob.type === "image/png" ? "png" : blob.type === "image/webp" ? "webp" : "jpg";
+              const d = new Date();
+              const path = "stays/" + d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "/" + uuid() + "." + ext;
+              const url = await uploadBlob(blob, path, (p) => setPhotoUI(slot, local, "Uploading… " + p + "%"));
+              hidden.value = url;
+              btn.textContent = "✓ Uploaded — tap to replace";
+              remove.classList.remove("is-hidden");
+              setPhotoUI(slot, local, "");
+              saveDraftSoon();
+            } catch (err) {
+              hidden.value = "";
+              btn.textContent = defaultLabel;
+              const msg = /JPG|10 MB/.test(err.message) ? err.message : "Upload didn't work. Check your connection and try again.";
+              setPhotoUI(slot, "", msg, true);
+            } finally {
+              pending--; file.value = ""; updateSubmit();
+            }
+          });
+        });
+
+        function updateSubmit() {
+          const b = $("#submit-btn");
+          b.disabled = pending > 0 || submitting;
+          b.textContent = submitting ? "Sending…" : pending > 0 ? "Waiting for photos to finish…" : "Send for verification";
+        }
+
+        // ---------- Draft kept on this device ----------
+        let draftTimer = null;
+        function saveDraftSoon() {
+          clearTimeout(draftTimer);
+          draftTimer = setTimeout(saveDraft, 400);
+        }
+        function saveDraft() {
+          try {
+            const fields = { amenities: [] };
+            $$("input,select,textarea", form).forEach((el) => {
+              if (!el.name || el.type === "file" || el.name === "website") return;
+              if (el.type === "radio") { if (el.checked) fields[el.name] = el.value; }
+              else if (el.type === "checkbox") {
+                if (el.name === "amenities") { if (el.checked) fields.amenities.push(el.value); }
+                else fields[el.name] = el.checked;
+              } else fields[el.name] = el.value;
+            });
+            localStorage.setItem(DRAFT_KEY, JSON.stringify({ v: 1, saved: Date.now(), fields, rooms: readRooms() }));
+          } catch (e) { /* storage unavailable */ }
+        }
+        function clearDraft() {
+          try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+        }
+        function restoreDraft() {
+          let d = null;
+          try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (e) {}
+          if (!d || d.v !== 1 || !d.fields || !d.fields.listing_kind) return false;
+          if (Date.now() - d.saved > DRAFT_DAYS * 86400000) { clearDraft(); return false; }
+
+          Object.keys(d.fields).forEach((name) => {
+            const v = d.fields[name];
+            if (name === "neighborhood") { setNeighborhood(v); return; }
+            $$('[name="' + name + '"]', form).forEach((el) => {
+              if (el.type === "radio") el.checked = el.value === v;
+              else if (el.type === "checkbox") el.checked = name === "amenities" ? (v || []).includes(el.value) : !!v;
+              else el.value = v == null ? "" : v;
+            });
+          });
+          (d.rooms || []).forEach((r) => addRoom(r));
+          $$("[data-photo]").forEach((slot) => {
+            const url = $('input[type="hidden"]', slot).value;
+            if (url) {
+              setPhotoUI(slot, url, "");
+              $(".upload-btn", slot).textContent = "✓ Uploaded — tap to replace";
+              $(".upload-remove", slot).classList.remove("is-hidden");
+            }
+          });
+          return true;
+        }
+
+        $("#draft-clear").addEventListener("click", () => {
+          clearDraft();
+          location.href = location.pathname;
+        });
+
+        // ---------- Events ----------
+        form.addEventListener("input", (e) => {
+          checkField(e.target);
+          if (e.target === summary) updateCount();
+          if (e.target.closest("#room-list") || e.target.id === "rooms_total") updateRooms();
+          if (e.target.id === "front_desk_phone") refresh();
+          saveDraftSoon();
+        });
+        form.addEventListener("change", (e) => {
+          // Switching between Stay and Rent clears the old type, so the wrong type can't carry over.
+          if (e.target.name === "listing_kind") $$('input[name="property_type"]').forEach((i) => (i.checked = false));
+          refresh();
+          saveDraftSoon();
+          if (e.target.name === "listing_kind" && e.target.value === "Stay" && !val("property_type")) {
+            $("#sec-type").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+
+        // ---------- Submit ----------
+        function showAlert(msg) {
+          const a = $("#form-alert");
+          a.textContent = msg;
+          a.classList.toggle("is-hidden", !msg);
+          if (msg) a.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function buildRentPayload() {
+          const type = val("property_type");
+          const amenities = $$('input[name="amenities"]:checked', form)
+            .filter((i) => !i.matches(":disabled"))
+            .map((i) => i.value);
+          const p = {
+            status: "New",
+            listing_kind: "Rent",
+            data_source: "Owner Submission",
+            property_category: ["Shop", "Office"].includes(type) ? "Commercial" : "Residential",
+            property_type: type,
+            name: txt("name"),
+            neighborhood: val("neighborhood") === "__other" ? txt("neighborhood_other") : txt("neighborhood"),
+            address: txt("address"),
+            landmark: txt("landmark"),
+            nearest_major_road: txt("nearest_major_road"),
+            nearest_market: txt("nearest_market"),
+            nearest_school: txt("nearest_school"),
+            nearest_hospital: txt("nearest_hospital"),
+            price: num("rent_price"),
+            payment_cycle: txt("payment_cycle"),
+            agency_fee: txt("agency_fee_type"),
+            agency_fee_value: num("agency_fee_value"),
+            service_charge: num("service_charge"),
+            inspection_fee: num("inspection_fee"),
+            bedrooms: num("r_bedrooms"),
+            bathrooms: num("r_bathrooms") ?? num("r_toilets"),
+            number_of_floors: num("r_floors"),
+            floor_size_sqm: num("r_floor_size"),
+            furnished_status: txt("r_furnished"),
+            year_built: num("year_built"),
+            overall_condition: txt("overall_condition"),
+            power_source: txt("power_source"),
+            power_hours: txt("power_hours"),
+            water_source: txt("water_source"),
+            water_hours: txt("water_hours"),
+            security_type: txt("security_type"),
+            parking_type: txt("parking_type"),
+            parking_capacity: txt("parking_capacity"),
+            amenities: amenities.length ? amenities.join(", ") : null,
+            special_features: txt("special_features"),
+            summary: txt("summary"),
+            photo_exterior: txt("photo_exterior"),
+            photo_interior: txt("photo_interior"),
+            photo_extra: txt("photo_extra"),
+            owner_name: txt("owner_name"),
+            owner_phone: normalizePhone(val("owner_phone")),
+            owner_email: txt("owner_email"),
+            submitter_role: txt("submitter_role"),
+            consent_visit: val("consent_visit") === "yes",
+            consent_list: val("consent_list") === "yes",
+          };
+          Object.keys(p).forEach((k) => { if (p[k] === null) delete p[k]; });
+          return p;
+        }
+
+        function buildSalePayload() {
+          const type = val("property_type");
+          const isLand = val("listing_kind") === "Land";
+          const amenities = $$('input[name="amenities"]:checked', form)
+            .filter((i) => !i.matches(":disabled"))
+            .map((i) => i.value);
+          const p = {
+            status: "New",
+            listing_kind: isLand ? "Land" : "Sale",
+            data_source: "Owner Submission",
+            property_category: isLand ? "Land" : ["Shop", "Office"].includes(type) ? "Commercial" : "Residential",
+            property_type: type,
+            name: txt("name"),
+            neighborhood: val("neighborhood") === "__other" ? txt("neighborhood_other") : txt("neighborhood"),
+            address: txt("address"),
+            landmark: txt("landmark"),
+            nearest_major_road: txt("nearest_major_road"),
+            nearest_market: txt("nearest_market"),
+            nearest_school: txt("nearest_school"),
+            nearest_hospital: txt("nearest_hospital"),
+            price: num("sale_price"),
+            payment_cycle: txt("sale_payment"),
+            agency_fee: txt("sale_agency_fee"),
+            service_charge: num("sale_service_charge"),
+            title_document: txt("sale_title"),
+            bedrooms: num("s_bedrooms"),
+            bathrooms: num("s_bathrooms") ?? num("s_toilets"),
+            number_of_floors: num("s_floors"),
+            plot_size_sqm: num("s_plot") ?? num("l_plot"),
+            floor_size_sqm: num("s_floor_size"),
+            furnished_status: txt("s_furnished"),
+            year_built: num("year_built"),
+            overall_condition: txt("overall_condition"),
+            power_source: txt("power_source"),
+            power_hours: txt("power_hours"),
+            water_source: txt("water_source"),
+            water_hours: txt("water_hours"),
+            security_type: txt("security_type"),
+            parking_type: txt("parking_type"),
+            parking_capacity: txt("parking_capacity"),
+            amenities: amenities.length ? amenities.join(", ") : null,
+            special_features: txt("special_features"),
+            summary: txt("summary"),
+            photo_exterior: txt("photo_exterior"),
+            photo_interior: txt("photo_interior"),
+            photo_extra: txt("photo_extra"),
+            owner_name: txt("owner_name"),
+            owner_phone: normalizePhone(val("owner_phone")),
+            owner_email: txt("owner_email"),
+            submitter_role: txt("submitter_role"),
+            consent_visit: val("consent_visit") === "yes",
+            consent_list: val("consent_list") === "yes",
+          };
+          Object.keys(p).forEach((k) => { if (p[k] === null) delete p[k]; });
+          return p;
+        }
+
+        function buildPayload() {
+          const type = val("property_type");
+          if (val("listing_kind") === "Rent") return buildRentPayload();
+          if (["Sale", "Land"].includes(val("listing_kind"))) return buildSalePayload();
+          const isHotel = HOTEL_TYPES.includes(type);
+          const rooms = isHotel ? readRooms() : [];
+          const prices = (isHotel ? rooms.map((r) => r.price_per_night) : [num("shortlet_price")])
+            .filter((p) => p != null && p >= MIN_NIGHTLY);
+          const roomSum = rooms.reduce((a, r) => a + (r.count || 0), 0);
+          const neighborhood = val("neighborhood") === "__other" ? txt("neighborhood_other") : txt("neighborhood");
+          const fdPhone = txt("front_desk_phone") ? normalizePhone(txt("front_desk_phone")) : null;
+          const fdWa = !fdPhone ? null
+            : val("fd_whatsapp_same") === "yes" ? fdPhone
+            : txt("front_desk_whatsapp") ? normalizePhone(txt("front_desk_whatsapp")) : null;
+          const amenities = $$('input[name="amenities"]:checked', form)
+            .filter((i) => !i.matches(":disabled"))
+            .map((i) => i.value);
+
+          const p = {
+            status: "New",
+            listing_kind: "Stay",
+            data_source: "Owner Submission",
+            property_category: "Hospitality",
+            property_type: type,
+            name: txt("name"),
+            neighborhood,
+            address: txt("address"),
+            landmark: txt("landmark"),
+            nearest_major_road: txt("nearest_major_road"),
+            price: prices.length ? Math.min(...prices) : null,
+            payment_cycle: "Nightly",
+            rooms_total: isHotel ? (num("rooms_total") ?? (roomSum || null)) : null,
+            number_of_floors: num("number_of_floors"),
+            room_types: rooms,
+            bedrooms: num("bedrooms"),
+            bathrooms: num("bathrooms"),
+            furnished_status: txt("furnished_status"),
+            year_built: num("year_built"),
+            overall_condition: txt("overall_condition"),
+            power_source: txt("power_source"),
+            power_hours: txt("power_hours"),
+            water_source: txt("water_source"),
+            water_hours: txt("water_hours"),
+            security_type: txt("security_type"),
+            parking_type: txt("parking_type"),
+            parking_capacity: txt("parking_capacity"),
+            amenities: amenities.length ? amenities.join(", ") : null,
+            special_features: txt("special_features"),
+            summary: txt("summary"),
+            photo_exterior: txt("photo_exterior"),
+            photo_interior: txt("photo_interior"),
+            photo_extra: txt("photo_extra"),
+            owner_name: txt("owner_name"),
+            owner_phone: normalizePhone(val("owner_phone")),
+            owner_email: txt("owner_email"),
+            submitter_role: txt("submitter_role"),
+            front_desk_phone: fdPhone,
+            front_desk_whatsapp: fdWa,
+            front_desk_email: txt("front_desk_email"),
+            consent_visit: val("consent_visit") === "yes",
+            consent_list: val("consent_list") === "yes",
+          };
+          Object.keys(p).forEach((k) => { if (p[k] === null) delete p[k]; });
+          return p;
+        }
+
+        function showSuccess(p) {
+          clearDraft();
+          $("#success-name").textContent = (p.owner_name || "").split(" ")[0] || "there";
+          $("#success-place").textContent = p.name || "your listing";
+          $("#success-phone").textContent = p.owner_phone || "your number";
+          form.classList.add("is-hidden");
+          const s = $("#success");
+          s.classList.remove("is-hidden");
+          s.scrollIntoView({ behavior: "smooth", block: "start" });
+          s.focus({ preventScroll: true });
+        }
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          showAlert("");
+          if (!["Stay", "Rent", "Sale", "Land"].includes(val("listing_kind")) || submitting || pending > 0) return;
+
+          $$(".ng-phone, .naira", form).forEach(checkField);
+          if (!form.reportValidity()) return;
+
+          // Bots fill the hidden field; show them success and send nothing.
+          if (val("website")) { showSuccess(buildPayload()); return; }
+
+          if (!configured) {
+            showAlert("This form isn't connected yet. Please email info@abodeking.com or call 0907 516 0747.");
+            return;
+          }
+
+          const payload = buildPayload();
+          submitting = true; updateSubmit();
+          try {
+            const r = await fetch(SUPABASE_URL + "/rest/v1/submissions", {
+              method: "POST",
+              headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
+              body: JSON.stringify(payload),
+            });
+            if (!r.ok) throw new Error(await r.text());
+            submitting = false;
+            showSuccess(payload);
+          } catch (err) {
+            console.error("Submission failed:", err);
+            submitting = false; updateSubmit();
+            showAlert("We couldn't send this. What you typed is still saved on this device, so try again in a moment. If it keeps failing, email info@abodeking.com or call 0907 516 0747.");
+          }
+        });
+
+        // ---------- Start ----------
+        const restored = restoreDraft();
+        if (restored) $("#draft-note").classList.remove("is-hidden");
+        if (!roomList.children.length) addRoom();
+
+        // Links like list-property.html?kind=stay&type=hotel open on the right form
+        const qs = new URLSearchParams(location.search);
+        const kindMap = { stay: "Stay", rent: "Rent", sale: "Sale", land: "Land" };
+        const typeMap = { hotel: "Hotel", "guest-house": "Guest House", "short-let": "Short-let Apartment", house: "House", flat: "Flat", shop: "Shop", office: "Office" };
+        const k = kindMap[(qs.get("kind") || "").toLowerCase()];
+        const t = typeMap[(qs.get("type") || "").toLowerCase()];
+        if (k) $$('input[name="listing_kind"]').forEach((i) => (i.checked = i.value === k));
+        if (t) {
+          const kind = ["House", "Flat", "Shop", "Office"].includes(t) ? "Rent" : "Stay";
+          $$('input[name="listing_kind"]').forEach((i) => (i.checked = i.value === kind));
+          $$('input[name="property_type"]').forEach((i) => (i.checked = i.value === t));
+        }
+
+        updateCount();
+        refresh();
+        loadNeighborhoods();
+      })();
     </script>
   </body>
 </html>

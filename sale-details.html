@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Property for Sale — AbodeKing Homes & Properties</title>
+    <meta name="description" content="Verified property for sale in Yola, with title document, price and payment terms." />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .sd-gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 175px 175px; gap: 10px; }
+      .sd-gallery .ph { background: var(--navy-2) center/cover no-repeat; border-radius: 18px; }
+      .sd-gallery .ph:first-child { grid-row: 1 / 3; height: 360px; }
+      .sd-block { margin-top: 28px; max-width: 640px; }
+      .sd-block h2 { font-family: var(--serif); font-size: 17px; color: var(--navy); margin-bottom: 10px; }
+      .sd-block p { font-size: 15px; line-height: 1.7; }
+      .sd-list { list-style: none; }
+      .sd-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+      .sd-list li span:first-child { opacity: .6; }
+      .sd-list li span:last-child { font-weight: 600; text-align: right; }
+      .sd-tag { display: inline-block; background: #fff; border: 1px solid var(--line); border-radius: 100px; padding: 6px 14px; font-size: 13px; color: var(--navy); }
+      .is-hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="grain"></div>
+
+    <header>
+      <div class="nav-wrap">
+        <a href="index.html" class="brand">
+          <img
+            src="/assets/logo.jpeg"
+            alt="AbodeKing Logo"
+            height="34"
+            width="34"
+            style="border-radius: 50%; object-fit: cover; margin-right: 10px"
+          />
+          <span>
+            <span class="brand-name">Abode<em>King</em></span>
+            <span class="brand-sub">Homes &amp; Properties</span>
+          </span>
+        </a>
+        <nav class="links">
+          <a href="index.html">Home</a>
+          <a href="rentals.html">Find an Apartment</a>
+          <a href="sales.html" class="current">For Sale</a>
+          <a href="hotels.html">Book a Hotel</a>
+          <a href="list-property.html">List a Property</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <button class="mobile-toggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="breadcrumb-bar"><a href="index.html">Home</a> <span style="opacity:.4">/</span> <a href="sales.html">For Sale</a> <span style="opacity:.4">/</span> <span id="crumb-name" style="opacity:.85;font-weight:700;font-size:13px">Property</span></div>
+
+    <main class="detail-wrap">
+
+      <div id="notfound" class="not-found is-hidden">
+        <h2>We couldn't find that property.</h2>
+        <p>It may have been sold or taken down. <a href="sales.html">See everything for sale</a>.</p>
+      </div>
+
+      <div id="content" class="is-hidden">
+        <div id="gallery" class="sd-gallery"></div>
+
+        <div class="detail-grid" style="margin-top: 28px">
+          <div>
+            <span class="sd-tag" id="sd-type"></span>
+            <h1 id="sd-name" class="detail-title" style="margin-top: 14px"></h1>
+            <p id="sd-address" class="detail-loc"></p>
+
+            <div class="sd-block">
+              <h2>About this property</h2>
+              <p id="sd-summary"></p>
+              <ul class="sd-list" id="sd-specs"></ul>
+            </div>
+
+            <div class="sd-block">
+              <h2>Utilities and security</h2>
+              <ul class="sd-list" id="sd-utilities"></ul>
+            </div>
+
+            <div class="sd-block">
+              <h2>Nearby</h2>
+              <ul class="sd-list" id="sd-nearby"></ul>
+            </div>
+
+            <div class="sd-block">
+              <h2>Features</h2>
+              <p id="sd-features"></p>
+            </div>
+          </div>
+
+          <aside class="enquire-card">
+            <div class="price-big" id="sd-price"></div>
+            <div><span class="sd-tag" id="sd-title"></span></div>
+            <ul class="sd-list" id="sd-terms"></ul>
+            <div >
+              <a class="cta-btn wa" id="sd-wa" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+              <a class="cta-btn ghost" href="tel:+2349075160747">Call 0907 516 0747</a>
+            </div>
+            <p class="enquire-note">Calls and messages go to AbodeKing. We arrange viewings and the owner's details stay private.</p>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="foot-inner">
+        <div class="foot-brand">
+          <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
+            <path
+              d="M20 30 L50 8 L80 30"
+              fill="none"
+              stroke="#F0A93E"
+              stroke-width="9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M12 55 L50 26 L88 55 V88 H12 Z" fill="#FBF7F0" />
+          </svg>
+          AbodeKing Homes &amp; Properties
+        </div>
+        <div class="foot-links">
+          <a href="index.html">Home</a>
+          <a href="rentals.html">Find an Apartment</a>
+          <a href="sales.html">For Sale</a>
+          <a href="hotels.html">Book a Hotel</a>
+          <a href="list-property.html">List a Property</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>We are NOT a government agency. We do NOT collect tax.</span>
+        <span>
+          © 2026 AbodeKing Homes &amp; Properties · Proudly based in Yola,
+          Adamawa State.
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const SUPABASE_URL = "https://bzwctfcavxhsxvxhpyie.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_eJHODFHVtOJ-ApJC_P26SA_U70AoPsd";
+
+        const $ = (id) => document.getElementById(id);
+        const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) =>
+          ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        const naira = (n) => "₦" + Math.round(Number(n)).toLocaleString("en-NG");
+        const has = (v) => v !== null && v !== undefined && v !== "" && v !== 0;
+
+        const toggle = document.querySelector(".mobile-toggle");
+        if (toggle) toggle.addEventListener("click", () => {
+          const nav = document.querySelector("nav.links");
+          if (nav) nav.classList.toggle("open");
+        });
+
+        function row(label, value) {
+          return has(value) ? '<li><span>' + esc(label) + '</span><span>' + esc(value) + '</span></li>' : "";
+        }
+
+        function render(s) {
+          document.title = s.name + " — AbodeKing Homes & Properties";
+          $("crumb-name").textContent = s.name;
+          $("sd-type").textContent = s.property_type;
+          $("sd-name").textContent = s.name;
+          $("sd-address").textContent = [s.address, s.neighborhood].filter(Boolean).join(", ");
+          $("sd-summary").textContent = s.summary || "The owner has not added a description yet. Contact AbodeKing for details.";
+          $("sd-price").textContent = naira(s.price);
+          $("sd-title").textContent = s.title_document || "Title on request";
+
+          const isLand = s.property_type === "Land";
+          const specs = [];
+          if (!isLand) {
+            specs.push(row("Bedrooms", s.bedrooms));
+            specs.push(row("Bathrooms", s.bathrooms));
+            specs.push(row("Floors in the building", s.number_of_floors));
+          }
+          specs.push(row("Plot size", s.plot_size_sqm ? s.plot_size_sqm + " sqm" : ""));
+          if (!isLand) specs.push(row("Floor size", s.floor_size_sqm ? s.floor_size_sqm + " sqm" : ""));
+          specs.push(row("Furnishing", s.furnished_status));
+          specs.push(row("Year built", s.year_built));
+          specs.push(row("Condition", s.overall_condition));
+          $("sd-specs").innerHTML = specs.join("") || '<li><span>Details</span><span>Contact AbodeKing</span></li>';
+
+          $("sd-utilities").innerHTML = [
+            row("Power", s.power_source),
+            row("Water", s.water_source),
+            row("Security", s.security_type),
+            row("Parking", s.parking_type),
+            row("Parking capacity", s.parking_capacity),
+          ].join("") || '<li><span>Utilities</span><span>Ask AbodeKing</span></li>';
+
+          $("sd-nearby").innerHTML = [
+            row("Main road", s.nearest_major_road),
+            row("Market", s.nearest_market),
+            row("School", s.nearest_school),
+            row("Hospital", s.nearest_hospital),
+          ].join("") || '<li><span>Nearby</span><span>Ask AbodeKing</span></li>';
+
+          const feats = Array.isArray(s.features) ? s.features : [];
+          $("sd-features").textContent = feats.length ? feats.join(", ") : "Ask AbodeKing about features.";
+
+          $("sd-terms").innerHTML = [
+            row("Payment", s.payment_cycle),
+            row("Agency fee", s.agency_fee),
+            row("Service charge", s.service_charge ? naira(s.service_charge) + " a year" : ""),
+          ].join("");
+
+          const msg = "Hello AbodeKing, I'm interested in " + s.property_id + " (" + s.name + ").";
+          $("sd-wa").href = "https://wa.me/2349075160747?text=" + encodeURIComponent(msg);
+
+          const photos = [s.photo_exterior, s.photo_interior, s.photo_extra].filter(Boolean);
+          $("gallery").innerHTML = photos.length
+            ? photos.map((u) => '<div class="ph" style="background-image:url(\'' + esc(u) + '\')"></div>').join("")
+            : '<div class="ph"></div>';
+
+          $("content").classList.remove("is-hidden");
+        }
+
+        async function init() {
+          const id = new URLSearchParams(location.search).get("id");
+          if (!id) { $("notfound").classList.remove("is-hidden"); return; }
+          try {
+            const q = "select=*&verified=eq.true&property_id=eq." + encodeURIComponent(id);
+            const r = await fetch(SUPABASE_URL + "/rest/v1/sales?" + q, {
+              headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY },
+            });
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            const rows = await r.json();
+            if (!rows.length) { $("notfound").classList.remove("is-hidden"); return; }
+            render(rows[0]);
+          } catch (e) {
+            $("notfound").querySelector("h2").textContent = "We couldn't load this property right now.";
+            $("notfound").classList.remove("is-hidden");
+          }
+        }
+        init();
+      })();
+    </script>
+  </body>
+</html>
