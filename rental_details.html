@@ -163,3 +163,168 @@ function page(r) {
 </script>
 </body>
 </html>
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PQRBQ463"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rental — AbodeKing Homes & Properties</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.kv{margin-top:28px;max-width:640px}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.kv b{text-align:right}
+.fac{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:100px;padding:6px 14px;font-size:13px;margin:12px 8px 0 0}
+.photo-row{display:flex;gap:12px;margin-top:12px}
+.photo-row img{flex:1;min-width:0;height:120px;object-fit:cover;border-radius:12px}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header>
+      <div class="nav-wrap">
+        <a href="index.html" class="brand">
+          <img
+            src="/assets/logo.jpeg"
+            alt="AbodeKing Logo"
+            height="34"
+            width="34"
+            style="border-radius: 50%; object-fit: cover; margin-right: 10px"
+          />
+          <span>
+            <span class="brand-name">Abode<em>King</em></span>
+            <span class="brand-sub">Homes &amp; Properties</span>
+          </span>
+        </a>
+        <nav class="links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="rentals.html" class="current">Find an Apartment</a>
+          <a href="sales.html">For Sale</a>
+          <a href="hotels.html">Book a Hotel</a>
+          <a href="list-property.html">List a Property</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <button class="mobile-toggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+<div class="breadcrumb-bar"><a href="index.html">Home</a> <span style="opacity:.4">/</span> <a href="rentals.html">Find an Apartment</a> <span style="opacity:.4">/</span> <span id="crumb-name" style="opacity:.85;font-weight:700;font-size:13px">Property</span></div>
+<main class="detail-wrap" id="detail"><div class="not-found"><p>Loading...</p></div></main>
+
+<footer>
+      <div class="foot-inner">
+        <div class="foot-brand">
+          <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
+            <path
+              d="M20 30 L50 8 L80 30"
+              fill="none"
+              stroke="#F0A93E"
+              stroke-width="9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M12 55 L50 26 L88 55 V88 H12 Z" fill="#FBF7F0" />
+          </svg>
+          AbodeKing Homes &amp; Properties
+        </div>
+        <div class="foot-links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="rentals.html">Find an Apartment</a>
+          <a href="sales.html">For Sale</a>
+          <a href="hotels.html">Book a Hotel</a>
+          <a href="list-property.html">List a Property</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>We are NOT a government agency. We do NOT collect tax.</span>
+        <span>
+          © 2026 AbodeKing Homes &amp; Properties · Proudly based in Yola,
+          Adamawa State.
+        </span>
+      </div>
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+document.querySelector(".mobile-toggle").onclick = () => document.querySelector("nav.links").classList.toggle("open");
+const root = document.getElementById("detail");
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const has = (v) => v != null && String(v).trim() !== "";
+const naira = (n) => `₦${Number(n).toLocaleString("en-NG")}`;
+const date = (v) => new Date(v).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const note = (title, text) => (root.innerHTML = `<div class="not-found"><h1>${title}</h1><p>${text}</p><a class="cta-btn" href="rentals.html">Browse rentals</a></div>`);
+
+function page(r) {
+  const cycle = { Yearly: "per year", Monthly: "per month" }[r.payment_cycle] || r.payment_cycle || "";
+  const fee = r.agency_fee_type === "Percent" && has(r.agency_fee_value) ? `${r.agency_fee_value}%`
+    : r.agency_fee_type === "Fixed" && has(r.agency_fee_value) ? naira(r.agency_fee_value)
+    : r.agency_fee_type;
+  const rows = [
+    ["Bedrooms", r.bedrooms], ["Bathrooms", r.bathrooms], ["Condition", r.overall_condition],
+    ["Furnishing", r.furnished_status], ["Water", r.water_source], ["Power", r.power_source],
+    ["Security", r.security_type], ["Parking", r.parking_type], ["Agency fee", fee],
+    ["Inspection fee", has(r.inspection_fee) && naira(r.inspection_fee)],
+    ["Service charge", has(r.service_charge) && naira(r.service_charge)],
+    ["Nearest main road", r.nearest_major_road], ["Landmark", r.landmark],
+    ["Posted", r.source_date && date(r.source_date)],
+  ].filter(([, v]) => v !== false && has(v));
+  const extras = [r.photo_interior, r.photo_extra].filter(has);
+  const feats = Array.isArray(r.features) ? r.features : [];
+  const text = encodeURIComponent(`Hello AbodeKing, I'm interested in ${r.name} (${r.property_id}).`);
+  const subject = encodeURIComponent(`Enquiry: ${r.name} (${r.property_id})`);
+  return `<div class="detail-grid"><div>
+    <div class="detail-media" style="background:var(--navy-2)">
+      ${has(r.photo_exterior) ? `<img src="${esc(r.photo_exterior)}" alt="${esc(r.name)}">` : ""}
+      <span class="badge-purpose">${esc(r.property_type)}</span>
+      <span class="${r.verified ? "badge-verified" : "badge-pending"}">${r.verified ? "✓ Verified" : "Pending Verification"}</span>
+    </div>
+    ${extras.length ? `<div class="photo-row">${extras.map((u) => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}
+    <h1 class="detail-title">${esc(r.name)}</h1>
+    <div class="detail-loc">📍 ${esc(r.neighborhood || r.address || "Yola")}</div>
+    ${has(r.summary) ? `<div class="detail-desc"><p>${esc(r.summary)}</p></div>` : ""}
+    ${feats.map((f) => `<span class="fac">${esc(f)}</span>`).join("")}
+    <div class="kv">${rows.map(([l, v]) => `<div><span>${l}</span><b>${esc(v)}</b></div>`).join("")}</div>
+    <p class="enquire-note">${r.verified
+      ? `Visited and verified by our team${r.last_visit ? ` on ${date(r.last_visit)}` : ""}.`
+      : "Our team has not visited this property yet, so these details are not confirmed."}<br>Listing ID: ${esc(r.property_id)}</p>
+  </div>
+  <aside class="enquire-card">
+    <div class="price-big">${has(r.price) ? naira(r.price) : "Price on request"}<small>${has(r.price) ? esc(cycle) : "Ask us for the current rent"}</small></div>
+    <a class="cta-btn" style="background:var(--orange)" href="mailto:info@abodeking.com?subject=${subject}">Enquire by Email</a>
+    <a class="cta-btn wa" href="https://wa.me/2349075160747?text=${text}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <a class="cta-btn ghost" href="tel:09075160747">Call 0907 516 0747</a>
+    <p class="enquire-note">Enquiries come to AbodeKing. We never share anyone's contact details without their permission.</p>
+  </aside></div>`;
+}
+
+(async () => {
+  const id = new URLSearchParams(location.search).get("id");
+  if (!id) return note("No property selected", "Pick one from the rentals page.");
+  try {
+    const db = window.supabase.createClient("https://bzwctfcavxhsxvxhpyie.supabase.co", "sb_publishable_eJHODFHVtOJ-ApJC_P26SA_U70AoPsd");
+    const { data, error } = await db.from("rentals").select("*").eq("property_id", id).maybeSingle();
+    if (error) throw error;
+    if (!data) return note("Property not found", "This listing may have been removed.");
+    document.title = `${data.name} — AbodeKing Homes & Properties`;
+    root.innerHTML = page(data);
+    document.getElementById("crumb-name").textContent = data.name;
+  } catch (e) {
+    console.error(e);
+    note("Unable to load", "Please refresh the page.");
+  }
+})();
+</script>
+</body>
+</html>
