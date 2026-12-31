@@ -223,7 +223,7 @@
               <tr><th>Room</th><th>Rooms</th><th>Sleeps</th><th>Per night</th></tr>
               ${rt
                 .map(
-                  (r) => `<tr><td>${esc(r.room_type)}${has(r.bed_type) ? ` · ${esc(r.bed_type)}` : ""}</td><td>${esc(r.rooms_count ?? "")}</td><td>${esc(r.sleeps ?? "")}</td><td>${has(r.price_per_night) ? naira(r.price_per_night) : "On request"}</td></tr>`,
+                  (r) => `<tr><td>${esc(r.type ?? r.room_type ?? "")}</td><td>${esc(r.count ?? r.rooms_count ?? "")}</td><td>${esc(r.sleeps ?? "")}</td><td>${has(r.price_per_night) ? naira(r.price_per_night) : "On request"}</td></tr>`,
                 )
                 .join("")}
             </table></div>`
